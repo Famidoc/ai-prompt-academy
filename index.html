@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>雲巔咒語學院 — AI Prompt Academy</title>
+  <meta name="description" content="從真實 AI 畫作與雙語活字典練就提示詞功力：看圖猜積木、詞條反推測驗、閃卡記憶，並看圖挑選配方組出專屬 Gemini / ChatGPT 繪圖 Prompt。" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const raw = localStorage.getItem('cpa_state_v1');
+      if (raw) {
+        const st = JSON.parse(raw);
+        const isDark = st && st.theme === 'obsidian';
+        document.documentElement.dataset.theme = isDark ? 'obsidian' : 'paper';
+        document.querySelector('meta[name="color-scheme"]').content = isDark ? 'dark' : 'light';
+      }
+    } catch {}
+  </script>
+  <meta name="theme-color" content="#f8f5ef" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body data-theme="paper">
+  <div class="academy-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="./icons/icon.svg" alt="" class="brand-icon" width="38" height="38" />
+          <div class="brand-text">
+            <div class="brand-title-row">
+              <span class="brand-title">雲巔咒語學院</span>
+              <span class="brand-en">AI Prompt Academy</span>
+            </div>
+            <span id="dbCountBadge" class="brand-badge">載入美學資料庫...</span>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" role="tablist" aria-label="主功能分頁">
+          <button type="button" id="tabBtnQuiz" class="nav-tab is-active" role="tab" aria-selected="true" data-nav-tab="quiz">🎯 <span>測驗練功房</span></button>
+          <button type="button" id="tabBtnWorkshop" class="nav-tab" role="tab" aria-selected="false" data-nav-tab="workshop">✨ <span>咒語工坊</span></button>
+          <button type="button" id="tabBtnGlossary" class="nav-tab" role="tab" aria-selected="false" data-nav-tab="glossary">📖 <span>活字典＆閃卡</span></button>
+          <button type="button" id="tabBtnStats" class="nav-tab" role="tab" aria-selected="false" data-nav-tab="stats">📊 <span>美學戰績</span></button>
+        </nav>
+
+        <div class="topbar-actions">
+          <span id="headerStreakBadge" class="streak-pill" title="每日挑戰連續天數">🔥 0 天</span>
+          <a class="btn btn-chip hide-narrow" href="https://famidoc.github.io/my-ai-island/" target="_blank" rel="noopener noreferrer" title="前往雲巔美術館賞畫">🏛️ 美術館</a>
+          <button type="button" id="syncDbBtn" class="btn btn-icon" title="檢查雲端最新畫作與詞條" aria-label="同步最新資料庫">🔄</button>
+          <button type="button" id="themeToggleBtn" class="btn btn-icon" title="切換宣紙亮色 / 曜石深色" aria-label="切換色彩主題">🌙</button>
+          <button type="button" id="settingsBtn" class="btn btn-icon" title="設定與個人 API Key" aria-label="開啟設定">⚙️</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <section id="tabQuiz" class="tab-panel is-active" role="tabpanel" aria-labelledby="tabBtnQuiz">
+        <div id="quizRoot"></div>
+      </section>
+
+      <section id="tabWorkshop" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnWorkshop" hidden>
+        <div id="workshopRoot"></div>
+      </section>
+
+      <section id="tabGlossary" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnGlossary" hidden>
+        <div id="glossaryRoot"></div>
+      </section>
+
+      <section id="tabStats" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnStats" hidden>
+        <div id="statsRoot"></div>
+      </section>
+    </main>
+
+    <footer class="academy-footer">
+      <div>@2026 雲巔咒語學院 · Famidoc Chang &amp; Antigravity · <a href="https://famidoc.github.io/my-ai-island/" target="_blank" rel="noopener noreferrer">雲巔美術館 ↗</a></div>
+    </footer>
+  </div>
+
+  <!-- 作品鑑賞燈箱 -->
+  <dialog id="workModal" class="academy-dialog dialog-lg" closedby="any" aria-labelledby="workModalTitle">
+    <div class="dialog-head">
+      <h2 id="workModalTitle">作品鑑賞</h2>
+      <button type="button" class="btn btn-icon" data-close-dialog="workModal" aria-label="關閉作品燈箱">✕</button>
+    </div>
+    <div id="workModalBody" class="dialog-body"></div>
+  </dialog>
+
+  <!-- Remix / 積木實例挑選抽屜 -->
+  <dialog id="remixDialog" class="academy-dialog dialog-lg" closedby="any" aria-labelledby="remixDialogTitle">
+    <div class="dialog-head">
+      <h2 id="remixDialogTitle">🖼️ 以圖偷師 · 實例選粹</h2>
+      <button type="button" class="btn btn-icon" data-close-dialog="remixDialog" aria-label="關閉視窗">✕</button>
+    </div>
+    <div id="remixDialogBody" class="dialog-body"></div>
+  </dialog>
+
+  <!-- 設定燈箱 -->
+  <dialog id="settingsModal" class="academy-dialog dialog-sm" closedby="any" aria-labelledby="settingsModalTitle">
+    <div class="dialog-head">
+      <h2 id="settingsModalTitle">⚙️ 學院設定</h2>
+      <button type="button" class="btn btn-icon" data-close-dialog="settingsModal" aria-label="關閉設定">✕</button>
+    </div>
+    <div class="dialog-body">
+      <form id="settingsForm" class="settings-form">
+        <div class="info-box">
+          <div><strong>目前資料庫狀態：</strong><span id="settingsDbSyncInfo">載入中...</span></div>
+          <div>本學院使用張文華醫師公開入選畫作與雙語活字典，所有測驗戰績與收藏僅儲存在您的本機瀏覽器。</div>
+        </div>
+        <label class="field">
+          <span>選填您個人的 Gemini API Key（非必填，僅存於本機瀏覽器，供工坊站內一鍵擴寫使用）</span>
+          <input id="settingsGeminiKey" type="password" autocomplete="off" placeholder="未填寫時一樣可免費使用即時咒語與精修包" />
+        </label>
+        <label class="field">
+          <span>Gemini 模型名稱</span>
+          <input id="settingsGeminiModel" type="text" value="gemini-2.5-flash" />
+        </label>
+        <div class="btn-row-inline wrap">
+          <button type="submit" class="btn btn-primary">儲存設定</button>
+          <button type="button" id="resetProgressBtn" class="btn btn-danger">重設學習戰績</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

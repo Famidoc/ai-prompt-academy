@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="雲巔咒語學院徽章">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8f5ef" />
+      <stop offset="100%" stop-color="#efe6d6" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c44d34" />
+      <stop offset="100%" stop-color="#b8862b" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bgGrad)" />
+  <rect x="24" y="24" width="464" height="464" rx="88" fill="none" stroke="#d9cbb6" stroke-width="6" />
+  <!-- Mountain peaks / CloudPeak -->
+  <path d="M92 342 L202 186 L276 286 L336 218 L420 342 Z" fill="#1e2631" opacity="0.92" />
+  <path d="M202 186 L242 242 L202 232 L166 254 Z" fill="#f8f5ef" opacity="0.88" />
+  <path d="M336 218 L368 264 L336 254 L308 270 Z" fill="#f8f5ef" opacity="0.82" />
+  <!-- Radiant sun / spark -->
+  <circle cx="348" cy="146" r="44" fill="url(#accentGrad)" />
+  <path d="M148 156 L158 134 L168 156 L190 166 L168 176 L158 198 L148 176 L126 166 Z" fill="#b8862b" />
+  <!-- Prompt brush stroke / seal -->
+  <rect x="116" y="366" width="280" height="44" rx="22" fill="url(#accentGrad)" />
+  <text x="256" y="397" text-anchor="middle" font-family="serif" font-size="25" font-weight="700" fill="#fffdf9" letter-spacing="4">咒語學院</text>
+</svg>

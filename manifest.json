@@ -1,0 +1,31 @@
+{
+  "name": "雲巔咒語學院 — AI Prompt Academy",
+  "short_name": "咒語學院",
+  "description": "從張文華醫師的 AI 繪圖實戰作品與雙語活字典出發：看圖拆解咒語積木、詞條反推測驗、閃卡記憶，並看圖挑選風格配方一鍵生成 Gemini 與 ChatGPT 繪圖 Prompt。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#f8f5ef",
+  "background_color": "#f8f5ef",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,10 +1,12 @@
-const CACHE_NAME = 'cloudpeak-prompt-academy-v2';
+const CACHE_NAME = 'cloudpeak-prompt-academy-v3';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
   './css/style.css',
   './js/config.js',
+  './js/utils.js',
+  './js/qr-share.js',
   './js/data-store.js',
   './js/quiz-engine.js',
   './js/prompt-builder.js',

@@ -43,14 +43,30 @@
 
         <nav class="nav-tabs" role="tablist" aria-label="主功能分頁">
           <button type="button" id="tabBtnQuiz" class="nav-tab is-active" role="tab" aria-selected="true" data-nav-tab="quiz">🎯 <span>測驗練功房</span></button>
-          <button type="button" id="tabBtnWorkshop" class="nav-tab" role="tab" aria-selected="false" data-nav-tab="workshop">✨ <span>咒語工坊</span></button>
           <button type="button" id="tabBtnGlossary" class="nav-tab" role="tab" aria-selected="false" data-nav-tab="glossary">📖 <span>活字典＆閃卡</span></button>
           <button type="button" id="tabBtnStats" class="nav-tab" role="tab" aria-selected="false" data-nav-tab="stats">📊 <span>美學戰績</span></button>
+          <button type="button" id="tabBtnWorkshop" class="nav-tab nav-tab-workshop" role="tab" aria-selected="false" data-nav-tab="workshop">✨ <span>咒語工坊</span></button>
         </nav>
 
         <div class="topbar-actions">
           <span id="headerStreakBadge" class="streak-pill" title="每日挑戰連續天數">🔥 0 天</span>
           <a class="btn btn-chip hide-narrow" href="https://famidoc.github.io/my-ai-island/" target="_blank" rel="noopener noreferrer" title="前往雲巔美術館賞畫">🏛️ 美術館</a>
+          <button type="button" id="helpBtn" class="btn btn-icon" title="使用說明" aria-label="開啟使用說明">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </button>
+          <button type="button" id="qrShareBtn" class="btn btn-icon" title="分享此 App（QR Code）" aria-label="開啟分享 QR Code">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="3" height="3" />
+              <path d="M21 14h-3v3m0 4h3v-3m-7 3h3" />
+            </svg>
+          </button>
           <button type="button" id="syncDbBtn" class="btn btn-icon" title="檢查雲端最新畫作與詞條" aria-label="同步最新資料庫">🔄</button>
           <button type="button" id="themeToggleBtn" class="btn btn-icon" title="切換宣紙亮色 / 曜石深色" aria-label="切換色彩主題">🌙</button>
           <button type="button" id="settingsBtn" class="btn btn-icon" title="設定與個人 API Key" aria-label="開啟設定">⚙️</button>
@@ -63,10 +79,6 @@
         <div id="quizRoot"></div>
       </section>
 
-      <section id="tabWorkshop" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnWorkshop" hidden>
-        <div id="workshopRoot"></div>
-      </section>
-
       <section id="tabGlossary" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnGlossary" hidden>
         <div id="glossaryRoot"></div>
       </section>
@@ -74,10 +86,22 @@
       <section id="tabStats" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnStats" hidden>
         <div id="statsRoot"></div>
       </section>
+
+      <section id="tabWorkshop" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnWorkshop" hidden>
+        <div id="workshopRoot"></div>
+      </section>
     </main>
 
     <footer class="academy-footer">
-      <div>@2026 雲巔咒語學院 · Famidoc Chang &amp; Antigravity · <a href="https://famidoc.github.io/my-ai-island/" target="_blank" rel="noopener noreferrer">雲巔美術館 ↗</a></div>
+      <div class="footer-row">
+        <span>@2026 雲巔咒語學院 · Famidoc Chang &amp; Antigravity</span>
+        <span aria-hidden="true">·</span>
+        <a href="https://famidoc.github.io/my-ai-island/" target="_blank" rel="noopener noreferrer">雲巔美術館 ↗</a>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="footer-link-btn" data-open-help>使用說明</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="footer-link-btn" data-open-qr>QR Code 分享</button>
+      </div>
     </footer>
   </div>
 
@@ -124,6 +148,109 @@
           <button type="button" id="resetProgressBtn" class="btn btn-danger">重設學習戰績</button>
         </div>
       </form>
+    </div>
+  </dialog>
+
+  <!-- 使用說明燈箱 -->
+  <dialog id="helpModal" class="academy-dialog dialog-lg" closedby="any" aria-labelledby="helpModalTitle">
+    <div class="dialog-head">
+      <h2 id="helpModalTitle">📖 雲巔咒語學院 · 使用說明</h2>
+      <button type="button" class="btn btn-icon" data-close-dialog="helpModal" aria-label="關閉使用說明">✕</button>
+    </div>
+    <div class="dialog-body help-modal-body">
+      <div class="info-box help-intro-box">
+        <p><strong>先練功，再上工！</strong>本學院精選張文華醫師於《雲巔美術館》公開入選的 AI 畫作與中英雙語活字典，帶您從賞畫拆解光影與筆觸開始，練就美學眼力後，再到工坊組出專屬自己的繪圖 Prompt。</p>
+        <p class="muted-text">免註冊、完全免費、支援離線使用，所有學習戰績與收藏都僅儲存在您的本機瀏覽器中。</p>
+      </div>
+
+      <div class="help-flow-bar" aria-label="學習與創作四步驟">
+        <span class="help-flow-step">① 🎯 測驗練功</span>
+        <span class="help-flow-arrow" aria-hidden="true">→</span>
+        <span class="help-flow-step">② 📖 查詞背卡</span>
+        <span class="help-flow-arrow" aria-hidden="true">→</span>
+        <span class="help-flow-step">③ 📊 檢視戰績</span>
+        <span class="help-flow-arrow" aria-hidden="true">→</span>
+        <span class="help-flow-step is-workshop">④ ✨ 工坊上工</span>
+      </div>
+
+      <div class="help-card-grid">
+        <article class="help-card">
+          <div class="help-card-head">
+            <h3>🎯 1. 測驗練功房</h3>
+            <button type="button" class="btn btn-chip btn-sm" data-help-go-tab="quiz">前往練功 →</button>
+          </div>
+          <ul class="help-list">
+            <li><strong>每日 5 題挑戰</strong>：每日固定題組（看圖猜積木×2＋詞條反推×2＋以詞找圖×1），完成可累積頂部的 🔥 連續天數。</li>
+            <li><strong>看圖猜積木 (A1)</strong>：觀察畫作選出背後使用的風格／光影／構圖積木，支援「入門／大師」雙難度。交卷後展開「💡 為什麼這樣下指令？」與高光定稿 Prompt 微課堂。</li>
+            <li><strong>詞條反推 (A2) 與以詞找圖 (A3)</strong>：從解釋反推中英文術語（支援四選一與進階填空），或看技法詞條挑出對應畫作；不會時可點「偷看提示圖」。</li>
+          </ul>
+        </article>
+
+        <article class="help-card">
+          <div class="help-card-head">
+            <h3>📖 2. 活字典＆閃卡</h3>
+            <button type="button" class="btn btn-chip btn-sm" data-help-go-tab="glossary">翻看詞典 →</button>
+          </div>
+          <ul class="help-list">
+            <li><strong>雙語活字典</strong>：依「畫風媒材、光影氛圍、構圖鏡頭、質感技法、色彩情緒、進階渲染」分類或關鍵字即時搜尋。</li>
+            <li><strong>看畫實例＆一鍵帶入</strong>：展開詞條即可欣賞張醫師的實際應用畫作，還能按「✨ 加入工坊」直接當成配方使用。</li>
+            <li><strong>3D 翻轉記憶閃卡</strong>：正面看白話解釋與提示縮圖，點擊翻面核對中英文術語；可篩選「只看錯題／未熟記」，隨時標記已熟記。</li>
+          </ul>
+        </article>
+
+        <article class="help-card">
+          <div class="help-card-head">
+            <h3>📊 3. 美學戰績</h3>
+            <button type="button" class="btn btn-chip btn-sm" data-help-go-tab="stats">查看戰績 →</button>
+          </div>
+          <ul class="help-list">
+            <li><strong>六維美學雷達圖</strong>：即時統計您在六大美學維度的答對率，找出最拿手與待補強的領域。</li>
+            <li><strong>段位稱號＆錯題特訓</strong>：累積作答題數晉升「初窺畫境 → 雲巔宗師」，錯題本支援一鍵開啟專屬特訓複習。</li>
+            <li><strong>匯出檢定分享卡</strong>：將您的段位、連續天數與雷達圖匯出成精美 PNG 卡片，分享給親友同好。</li>
+          </ul>
+        </article>
+
+        <article class="help-card help-card-accent">
+          <div class="help-card-head">
+            <h3>✨ 4. 咒語工坊（上工創作）</h3>
+            <button type="button" class="btn btn-primary btn-sm" data-help-go-tab="workshop">開始上工 →</button>
+          </div>
+          <ul class="help-list">
+            <li><strong>決定畫面主體</strong>：輸入想畫的主題，或點「🎲 隨機靈感」、或點「🖼️ 以圖偷師 Remix」直接套用任一入選畫作的風格配方。</li>
+            <li><strong>看圖挑選積木</strong>：依「畫風、光影、構圖、質感、色彩、畫幅」看縮圖點選積木，並可加選活字典術語微調細節。</li>
+            <li><strong>三合一即時產出</strong>：免 API Key 即可複製中／英文 Prompt 至 <strong>Gemini / ChatGPT</strong> 生圖，附歷史模型勝率參考與「AI 精修擴寫包」（若於 ⚙️ 設定選填個人 Gemini API Key，還可在站內一鍵擴寫）。</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="info-box help-tips-box">
+        <h4>💡 頂部工具列與手機安裝小撇步</h4>
+        <ul class="help-list">
+          <li><strong>🔄 同步更新</strong>：在背景自動或手動向雲端讀取最新公開入選畫作與雙語詞條。</li>
+          <li><strong>🌙 / ☀️ 主題切換</strong>：自由切換「宣紙藝廊亮色」與「曜石夜讀深色」。</li>
+          <li><strong>📱 QR Code 分享</strong>：隨時開啟專屬 QR Code，方便聚會、演講或朋友掃碼開啟，並可下載分享圖卡。</li>
+          <li><strong>📲 安裝為手機 App (PWA)</strong>：iPhone／iPad 請用 Safari 點「分享 → 加入主畫面」；Android Chrome 或電腦瀏覽器可於網址列／選單點「安裝應用程式」，即可離線秒開。</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- QR Code 分享燈箱 -->
+  <dialog id="qrModal" class="academy-dialog dialog-sm" closedby="any" aria-labelledby="qrModalTitle">
+    <div class="dialog-head">
+      <h2 id="qrModalTitle">📱 分享雲巔咒語學院</h2>
+      <button type="button" class="btn btn-icon" data-close-dialog="qrModal" aria-label="關閉分享視窗">✕</button>
+    </div>
+    <div class="dialog-body qr-modal-content">
+      <p class="hint-text">請朋友用手機相機掃描下方 QR Code，即可開啟免費的「雲巔咒語學院」PWA：</p>
+      <div class="qr-frame" id="qrSvgContainer"></div>
+      <a id="qrUrlLink" class="qr-url-box" href="https://famidoc.github.io/ai-prompt-academy/" target="_blank" rel="noopener noreferrer">https://famidoc.github.io/ai-prompt-academy/</a>
+      <div class="btn-row-inline wrap qr-actions">
+        <button type="button" id="qrCopyUrlBtn" class="btn btn-primary">📋 複製網址</button>
+        <button type="button" id="qrDownloadBtn" class="btn btn-secondary">⬇️ 下載 QR 圖卡</button>
+        <button type="button" id="qrNativeShareBtn" class="btn btn-secondary" hidden>📤 系統分享</button>
+      </div>
+      <p class="muted-text qr-tip">小提醒：開啟後可在手機瀏覽器選擇「加入主畫面 / 安裝應用程式」，把學院變成隨身練功 App！</p>
     </div>
   </dialog>
 

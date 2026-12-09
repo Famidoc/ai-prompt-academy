@@ -1,4 +1,4 @@
-import { attachImgFallback, getThumbUrl, ISLAND_URL } from './config.js';
+import { ACADEMY_URL, attachImgFallback, getThumbUrl, ISLAND_URL } from './config.js';
 import {
   fetchLivePublicDb,
   loadInitialDb,
@@ -8,6 +8,7 @@ import {
 } from './data-store.js';
 import { GlossaryFlashcardsController } from './glossary-flashcards.js';
 import { PromptWorkshopController } from './prompt-builder.js';
+import { buildAcademyQrSvg, downloadAcademyQrCard } from './qr-share.js';
 import { QuizArenaController } from './quiz-engine.js';
 import { StatsRadarController } from './stats-radar.js';
 import { copyToClipboard, escapeHtml, formatWhyAnalysisHtml, highlightPromptHtml, showToast } from './utils.js';
@@ -42,16 +43,23 @@ function applyTheme(theme) {
 
 function setupLightDismissFallback() {
   if ('closedBy' in HTMLDialogElement.prototype) return;
-  document.querySelectorAll('dialog').forEach((dialog) => {
-    dialog.addEventListener('click', (event) => {
-      if (event.target !== dialog) return;
-      const rect = dialog.getBoundingClientRect();
-      const inside =
-        rect.top <= event.clientY &&
-        event.clientY <= rect.top + rect.height &&
-        rect.left <= event.clientX &&
-        event.clientX <= rect.left + rect.width;
-      if (!inside) dialog.close();
+  const outside = (e, dialog) => {
+    const rect = dialog.getBoundingClientRect();
+    return (
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    );
+  };
+  document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', (e) => {
+      pressedOutside = outside(e, dialog);
+    });
+    dialog.addEventListener('pointerup', (e) => {
+      if (pressedOutside && outside(e, dialog)) dialog.close();
+      pressedOutside = false;
     });
   });
 }
@@ -60,9 +68,9 @@ function switchTab(tabId) {
   activeTab = tabId;
   const tabMap = {
     quiz: { btn: 'tabBtnQuiz', panel: 'tabQuiz' },
-    workshop: { btn: 'tabBtnWorkshop', panel: 'tabWorkshop' },
     glossary: { btn: 'tabBtnGlossary', panel: 'tabGlossary' },
-    stats: { btn: 'tabBtnStats', panel: 'tabStats' }
+    stats: { btn: 'tabBtnStats', panel: 'tabStats' },
+    workshop: { btn: 'tabBtnWorkshop', panel: 'tabWorkshop' }
   };
 
   for (const [id, ids] of Object.entries(tabMap)) {
@@ -167,6 +175,30 @@ function openWorkModal(workId) {
   dlg.showModal();
 }
 
+function openHelpModal() {
+  const dlg = document.getElementById('helpModal');
+  if (dlg) dlg.showModal();
+}
+
+function openQrModal() {
+  const dlg = document.getElementById('qrModal');
+  if (!dlg) return;
+  const container = document.getElementById('qrSvgContainer');
+  if (container && !container.hasChildNodes()) {
+    container.innerHTML = buildAcademyQrSvg();
+  }
+  const urlLink = document.getElementById('qrUrlLink');
+  if (urlLink) {
+    urlLink.href = ACADEMY_URL;
+    urlLink.textContent = ACADEMY_URL;
+  }
+  const shareBtn = document.getElementById('qrNativeShareBtn');
+  if (shareBtn) {
+    shareBtn.hidden = typeof navigator.share !== 'function';
+  }
+  dlg.showModal();
+}
+
 function updateHeaderBadges() {
   const badge = document.getElementById('dbCountBadge');
   if (badge && db) {
@@ -190,6 +222,30 @@ function openSettingsModal() {
   if (syncInfo && db) {
     const dt = db.generatedAt ? new Date(db.generatedAt).toLocaleString('zh-TW') : '內建快照';
     syncInfo.textContent = `${db.works.length} 件作品 / ${db.glossary.length} 詞條（版本時間：${dt}）`;
+  }
+  dlg.showModal();
+}
+
+function openHelpModal() {
+  const dlg = document.getElementById('helpModal');
+  if (dlg) dlg.showModal();
+}
+
+function openQrModal() {
+  const dlg = document.getElementById('qrModal');
+  if (!dlg) return;
+  const container = document.getElementById('qrSvgContainer');
+  if (container && !container.hasChildNodes()) {
+    container.innerHTML = buildAcademyQrSvg();
+  }
+  const urlLink = document.getElementById('qrUrlLink');
+  if (urlLink) {
+    urlLink.href = ACADEMY_URL;
+    urlLink.textContent = ACADEMY_URL;
+  }
+  const shareBtn = document.getElementById('qrNativeShareBtn');
+  if (shareBtn) {
+    shareBtn.hidden = typeof navigator.share !== 'function';
   }
   dlg.showModal();
 }
@@ -245,6 +301,45 @@ async function init() {
     saveUserState(state);
     applyTheme(state.theme);
     if (activeTab === 'stats') statsCtrl?.render();
+  });
+
+  // Help & QR Share modals
+  document.getElementById('helpBtn')?.addEventListener('click', openHelpModal);
+  document.getElementById('qrShareBtn')?.addEventListener('click', openQrModal);
+  document.querySelectorAll('[data-open-help]').forEach((btn) => {
+    btn.addEventListener('click', openHelpModal);
+  });
+  document.querySelectorAll('[data-open-qr]').forEach((btn) => {
+    btn.addEventListener('click', openQrModal);
+  });
+  document.querySelectorAll('[data-help-go-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetTab = btn.dataset.helpGoTab;
+      document.getElementById('helpModal')?.close();
+      if (targetTab) switchTab(targetTab);
+    });
+  });
+  document.getElementById('qrCopyUrlBtn')?.addEventListener('click', async () => {
+    const ok = await copyToClipboard(ACADEMY_URL);
+    showToast(ok ? '已複製學院網址！' : '無法自動複製，請手動複製連結');
+  });
+  document.getElementById('qrDownloadBtn')?.addEventListener('click', () => {
+    downloadAcademyQrCard(ACADEMY_URL);
+    showToast('已下載 QR Code 分享圖卡！');
+  });
+  document.getElementById('qrNativeShareBtn')?.addEventListener('click', async () => {
+    if (typeof navigator.share !== 'function') return;
+    try {
+      await navigator.share({
+        title: '雲巔咒語學院 — AI Prompt Academy',
+        text: '先練功，再上工！免費看畫學 AI 繪圖 Prompt 的互動 PWA 學院：',
+        url: ACADEMY_URL
+      });
+    } catch (err) {
+      if (err && err.name !== 'AbortError') {
+        showToast('系統分享暫時無法使用，可改用複製網址或下載 QR 圖卡');
+      }
+    }
   });
 
   // Manual sync & settings

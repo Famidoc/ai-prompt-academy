@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cloudpeak-prompt-academy-v3';
+const CACHE_NAME = 'cloudpeak-prompt-academy-v4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -48,6 +48,8 @@ self.addEventListener('fetch', (event) => {
   const isFreshFirst =
     req.mode === 'navigate' ||
     url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css') ||
     url.pathname.endsWith('public-db.json');
 
   if (isFreshFirst) {

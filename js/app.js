@@ -175,30 +175,6 @@ function openWorkModal(workId) {
   dlg.showModal();
 }
 
-function openHelpModal() {
-  const dlg = document.getElementById('helpModal');
-  if (dlg) dlg.showModal();
-}
-
-function openQrModal() {
-  const dlg = document.getElementById('qrModal');
-  if (!dlg) return;
-  const container = document.getElementById('qrSvgContainer');
-  if (container && !container.hasChildNodes()) {
-    container.innerHTML = buildAcademyQrSvg();
-  }
-  const urlLink = document.getElementById('qrUrlLink');
-  if (urlLink) {
-    urlLink.href = ACADEMY_URL;
-    urlLink.textContent = ACADEMY_URL;
-  }
-  const shareBtn = document.getElementById('qrNativeShareBtn');
-  if (shareBtn) {
-    shareBtn.hidden = typeof navigator.share !== 'function';
-  }
-  dlg.showModal();
-}
-
 function updateHeaderBadges() {
   const badge = document.getElementById('dbCountBadge');
   if (badge && db) {

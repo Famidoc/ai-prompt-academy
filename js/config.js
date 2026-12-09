@@ -62,7 +62,8 @@ export const BLOCK_PHRASES = {
   '極簡大量留白': { zh: '大面積呼吸感留白（Negative Space），聚焦主體並留出詩意空間', en: 'generous negative space framing the subject with poetic quietude' },
   '框架式構圖': { zh: '運用門戶、窗框或自然前景形成框架式構圖，引導視線層層深入', en: 'natural framing composition guiding the eye deep into the scene' },
   '低角度仰視': { zh: '低角度仰視鏡頭，賦予主體宏偉、挺拔或充滿敬畏的視覺張力', en: 'dramatic low-angle upward perspective adding scale and presence' },
-  '微距淺景深': { zh: '微距特寫搭配極淺景深，主體紋理銳利清晰、前後景柔焦化開', en: 'macro close-up with razor-thin shallow depth of field and creamy blur' },
+  '微距淺景深': { zh: '微距視角搭配極淺景深，焦點銳利清晰、前後景柔焦化開', en: 'macro perspective with razor-thin shallow depth of field and creamy bokeh blur' },
+  '主體特寫構圖': { zh: '近距離主體特寫構圖，聚焦神情與關鍵細節，增強畫面張力與情感連結', en: 'intimate close-up framing focusing tightly on expression and key details' },
   '視覺錯位破框': { zh: '巧妙的視覺錯位（Forced Perspective）與破框立體感，打破畫面邊界', en: 'clever forced perspective and fourth-wall-breaking 3D illusion' },
   '廣角全景': { zh: '開闊廣角全景視角，展現壯麗大氣的環境尺度與空間層次', en: 'sweeping wide-angle panoramic perspective capturing grand spatial depth' },
 

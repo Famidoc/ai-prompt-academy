@@ -1,6 +1,6 @@
 import { PUBLIC_GAS_URL } from './config.js';
 
-const DB_CACHE_KEY = 'cpa_public_db_v1';
+const DB_CACHE_KEY = 'cpa_public_db_v2';
 const STATE_KEY = 'cpa_state_v1';
 
 function createDefaultState() {
@@ -200,6 +200,7 @@ function readCachedDb() {
 
 function writeCachedDb(rawPayload) {
   try {
+    localStorage.removeItem('cpa_public_db_v1');
     localStorage.setItem(DB_CACHE_KEY, JSON.stringify(rawPayload));
   } catch {
     // Ignore storage quota issues

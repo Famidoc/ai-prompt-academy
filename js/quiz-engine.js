@@ -93,6 +93,14 @@ function getAllNonArBlocks(db) {
   return [...db.blockCatalog.values()].filter((b) => b.category !== 'aspectRatio');
 }
 
+const NEAR_SYNONYM_GROUPS = [
+  ['厚塗油畫', '刮刀厚塗肌理'],
+  ['透明水彩', '濕式水彩', '濕畫法暈染'],
+  ['微距淺景深', '主體特寫構圖'],
+  ['極簡主義', '極簡大量留白'],
+  ['水墨寫意', '潑墨飛白灑點']
+];
+
 function buildA1Question(db, difficulty, rng = Math.random, preferredLabels = null) {
   const minBlocks = 2;
   const maxBlocks = difficulty === 'beginner' ? 4 : 99;
@@ -115,10 +123,26 @@ function buildA1Question(db, difficulty, rng = Math.random, preferredLabels = nu
   const correctBlocks = (work.blocks || []).filter((b) => b.category !== 'aspectRatio');
   const correctSet = new Set(correctBlocks.map((b) => b.label));
 
+  // Avoid placing near-synonym blocks of any correct answer as distractors unless pool is exhausted
+  const excludedSynonyms = new Set();
+  for (const group of NEAR_SYNONYM_GROUPS) {
+    if (group.some((label) => correctSet.has(label))) {
+      for (const label of group) {
+        if (!correctSet.has(label)) excludedSynonyms.add(label);
+      }
+    }
+  }
+
   const allBlocks = getAllNonArBlocks(db).filter((b) => !correctSet.has(b.label));
+  const safeBlocks = allBlocks.filter((b) => !excludedSynonyms.has(b.label));
+  const fallbackBlocks = allBlocks.filter((b) => excludedSynonyms.has(b.label));
+
   const totalOptions = difficulty === 'beginner' ? Math.max(5, correctBlocks.length + 2) : Math.max(9, correctBlocks.length + 4);
   const distractorCount = Math.min(allBlocks.length, Math.max(2, totalOptions - correctBlocks.length));
-  const distractors = shuffleWithRng(allBlocks, rng).slice(0, distractorCount);
+  const distractors = [
+    ...shuffleWithRng(safeBlocks, rng),
+    ...shuffleWithRng(fallbackBlocks, rng)
+  ].slice(0, distractorCount);
 
   const options = shuffleWithRng(
     [

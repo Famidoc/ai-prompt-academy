@@ -1780,6 +1780,12 @@ dialog::backdrop {
   background: var(--surface);
   color: var(--text);
   box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.academy-dialog[open] {
+  display: flex;
+  flex-direction: column;
 }
 
 .academy-dialog.dialog-sm {
@@ -1792,9 +1798,7 @@ dialog::backdrop {
 }
 
 .dialog-head {
-  position: sticky;
-  top: 0;
-  z-index: 2;
+  flex-shrink: 0;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   padding: 0.85rem 1.1rem;
@@ -1805,9 +1809,11 @@ dialog::backdrop {
 }
 
 .dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
   padding: 1.1rem;
   overflow-y: auto;
-  max-height: calc(90dvh - 64px);
+  overscroll-behavior: contain;
 }
 
 .work-modal-grid {

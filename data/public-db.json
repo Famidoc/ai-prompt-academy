@@ -1,10 +1,10 @@
 {
   "ok": true,
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T07:39:36.766Z",
+  "generatedAt": "2026-12-13T12:56:22.829988+00:00",
   "stats": {
     "totalPublicWorks": 167,
-    "totalGlossaryTerms": 384,
+    "totalGlossaryTerms": 355,
     "modelWinRates": {
       "overall": {
         "total": 167,
@@ -2706,11 +2706,6 @@
           "termZh": "濕畫法滲透效果",
           "termEn": "Wet-on-wet Watercolor Bleed",
           "explanation": "水彩技法中在濕潤的畫紙上落色，顏料自然擴散暈染的柔和漸層，能表現出天空雲彩與流動水體特有的空靈夢幻感。"
-        },
-        {
-          "termZh": "16",
-          "termEn": "16",
-          "explanation": "9 構圖： 寬螢幕黃金比例，常用於電影與寬幅風景，能創造開闊的空間感與視覺引導線。"
         }
       ],
       "updatedAt": "2026-09-29T23:28:21.367Z"
@@ -4826,11 +4821,6 @@
           "termZh": "透明疊色",
           "termEn": "Transparent layering/Glazing",
           "explanation": "強調水彩的透明特性，讓底層的顏色（如水底的石頭）能透過表層的顏色（如水面的綠色）顯露出來，創造深邃的光學混合效果。"
-        },
-        {
-          "termZh": "📜 特殊修飾詞解析",
-          "termEn": "",
-          "explanation": "粗糙的冷壓水彩紙紋理 (Rough Cold-Pressed Watercolor Paper Texture)"
         }
       ],
       "updatedAt": "2026-08-24T23:28:43.502Z"
@@ -6261,136 +6251,6 @@
           "termZh": "Moebius style",
           "termEn": "Moebius style",
           "explanation": "尚·吉羅（Jean Giraud，筆名 Moebius）是法國著名的漫畫家，他的畫風以乾淨連續的墨線、超現實的幾何結構與平塗的漸層色彩聞名，使用這個詞可以引導 AI 模仿那種獨特的歐洲科幻漫畫質感。"
-        },
-        {
-          "termZh": "Seconds 0-4",
-          "termEn": "The Stroll",
-          "explanation": "The scene begins from the low-angle perspective of image_0.png. The massive, geometrically-structured white lion and its armored elf rider (the subject from image_0.png) walk gracefully and forward. Their movements are like precision-engineered automatons, with light catching and glinting off the various blue, orange, and light blue colored panels. The elf, holding the same posture and wearing the plant-weave clothing, sways gently with the lion's gait, looking forward impassively."
-        },
-        {
-          "termZh": "Seconds 4-7",
-          "termEn": "The Roar",
-          "explanation": "The lion abruptly stops. Its massive head throws back in a powerful upward arc. Jaws widen to a maximum, and a resonant, deep, geometric-textured roar issues forth (visualized as radiating geometric sound waves of lines and polygons). The entire geometric structure of the lion’s body and mane stretches dynamically during the roar. The elf is visibly startled on the lion’s back, her head turning slightly upward to look at the lion's roaring mouth."
-        },
-        {
-          "termZh": "Seconds 7-10",
-          "termEn": "The Smile",
-          "explanation": "The lion's head slowly returns to its forward-facing position. The elf’s head turns, and she looks directly into the camera (foreground). Her expression transitions smoothly from shock to a sweet, slightly apologetic, and bashful smile (the requested \"sweet but slightly embarrassed\" expression). The geometric structure of both figures is preserved throughout, with subtle breathing and blinking."
-        },
-        {
-          "termZh": "保持一致性",
-          "termEn": "",
-          "explanation": "必須明確指出要“精心保持”或“繼承” image_0.png 的“獨特幾何線條藝術、網格和彩繪色塊插畫風格”。這包括獅子的毛髮線條、身體的幾何切面以及色塊的顏色。"
-        },
-        {
-          "termZh": "背景",
-          "termEn": "",
-          "explanation": "保持純白背景，使其乾淨、簡約。"
-        },
-        {
-          "termZh": "階段 1",
-          "termEn": "",
-          "explanation": "漫步 (0-4 秒)"
-        },
-        {
-          "termZh": "初始狀態",
-          "termEn": "",
-          "explanation": "從圖像的特定角度開始。"
-        },
-        {
-          "termZh": "動作",
-          "termEn": "",
-          "explanation": "讓獅子優雅地往前走。精靈隨著步伐輕微擺動，保持優雅。"
-        },
-        {
-          "termZh": "細節",
-          "termEn": "",
-          "explanation": "描述幾何色塊（藍色、橙色）在光線下的閃爍，讓它們看起來像活的。精靈的頭髮和植物裝輕輕飄動。"
-        },
-        {
-          "termZh": "音效",
-          "termEn": "",
-          "explanation": "柔和的風聲和幾何/機械步伐聲。"
-        },
-        {
-          "termZh": "階段 2",
-          "termEn": "",
-          "explanation": "吼叫 (4-7 秒)"
-        },
-        {
-          "termZh": "突發事件",
-          "termEn": "",
-          "explanation": "獅子突然停下。"
-        },
-        {
-          "termZh": "仰天動作",
-          "termEn": "",
-          "explanation": "強調“猛地仰天”（upward arc）和“口部大大張開”（jaws widen）。"
-        },
-        {
-          "termZh": "視覺吼叫",
-          "termEn": "",
-          "explanation": "讓吼叫有視覺效果，例如由幾何形狀（線條、多邊形）組成的聲波。"
-        },
-        {
-          "termZh": "音效",
-          "termEn": "",
-          "explanation": "深沉、共鳴、有點電子質感的長吼。"
-        },
-        {
-          "termZh": "精靈反應",
-          "termEn": "",
-          "explanation": "精靈頭部轉向天空，一臉驚訝。"
-        },
-        {
-          "termZh": "階段 3",
-          "termEn": "",
-          "explanation": "微笑 (7-10 秒)"
-        },
-        {
-          "termZh": "回復",
-          "termEn": "",
-          "explanation": "獅子的頭緩慢回到原位。"
-        },
-        {
-          "termZh": "精靈動作",
-          "termEn": "",
-          "explanation": "精靈轉頭看向鏡頭。"
-        },
-        {
-          "termZh": "表情變化",
-          "termEn": "",
-          "explanation": "這是關鍵。描述她的表情從“驚訝”變為“甜美、略帶歉意和不好意思”的微笑。她的眼神直接與鏡頭接觸。"
-        },
-        {
-          "termZh": "細節",
-          "termEn": "",
-          "explanation": "她的手可以輕輕安撫獅子的背（如果鏡頭能捕捉到）。"
-        },
-        {
-          "termZh": "音效",
-          "termEn": "",
-          "explanation": "吼聲淡出，回復到柔和的風聲。"
-        },
-        {
-          "termZh": "具體的時間安排",
-          "termEn": "",
-          "explanation": "AI 了解每秒發生什麼。"
-        },
-        {
-          "termZh": "風格保持",
-          "termEn": "",
-          "explanation": "重複強調獨特的藝術風格，防止 AI 生成普通的擬真圖像。"
-        },
-        {
-          "termZh": "動作細節",
-          "termEn": "",
-          "explanation": "詳細描述了獅子的網格拉伸、幾何聲波和精靈的具體表情轉變（甜美但不好意思）。"
-        },
-        {
-          "termZh": "音效結合",
-          "termEn": "",
-          "explanation": "視覺和音效相互配合，增強沉浸感。"
         }
       ],
       "updatedAt": "2026-08-24T23:28:46.702Z"
@@ -6959,21 +6819,6 @@
           "termZh": "負空間",
           "termEn": "Negative Space",
           "explanation": "在繪畫中，不被主體佔用的區域。在這裡，我用它來描述畫面中直接保留的白紙區域，形成果實的輪廓。"
-        },
-        {
-          "termZh": "結果",
-          "termEn": "",
-          "explanation": "畫紙的紋理（水彩紙的凹凸感）、顏料乾涸後的邊緣水痕、細小的顏料飛濺（Splatter），都會被渲染得異常清晰且銳利，就像是用頂級單眼相機拍下的一幅大師級水彩原作。"
-        },
-        {
-          "termZh": "結果",
-          "termEn": "",
-          "explanation": "加入這些詞彙會「強迫」AI 去計算畫面中的光線變化。即便是平面的水彩畫，那些淡色的圓形漿果也會看起來更有透光感，深色背景與明亮主體的對比會更強烈，讓畫面充滿空靈的發光感（就像原圖中那些白色圓圈透出的光澤）。"
-        },
-        {
-          "termZh": "結果",
-          "termEn": "",
-          "explanation": "加上這些頂級渲染詞彙，等於是在告訴 AI：「我要的是一張最高規格、最精緻的圖像，請拿出你最強的算力來處理細節。」這是一種用魔法打敗魔法的咒語，用來拉高作品的下限。"
         }
       ],
       "updatedAt": "2026-08-24T23:33:08.303Z"
@@ -9026,46 +8871,6 @@
           "termZh": "厚塗",
           "termEn": "Impasto",
           "explanation": "雖未直接寫入，但「濃稠顏料」隱含此意，指顏料堆疊的立體質感。"
-        },
-        {
-          "termZh": "配色組合",
-          "termEn": "",
-          "explanation": "淡青色 (Pale Cyan) + 雪白色 (Snow White) + 透藍色 (Transparent Blue)"
-        },
-        {
-          "termZh": "視覺感受",
-          "termEn": "",
-          "explanation": "潔淨、涼爽、神聖。"
-        },
-        {
-          "termZh": "配色組合",
-          "termEn": "",
-          "explanation": "灰粉色 (Dusty Pink) + 霧霾藍 (Haze Blue) + 米灰色 (Beige Grey)"
-        },
-        {
-          "termZh": "視覺感受",
-          "termEn": "",
-          "explanation": "柔和、溫暖、靜謐、安撫人心。"
-        },
-        {
-          "termZh": "配色組合",
-          "termEn": "",
-          "explanation": "午夜藍 (Midnight Blue) + 螢光薄荷 (Neon Mint) + 薰衣草紫 (Lavender)"
-        },
-        {
-          "termZh": "視覺感受",
-          "termEn": "",
-          "explanation": "神秘、深邃、夢幻、冥想。"
-        },
-        {
-          "termZh": "配色組合",
-          "termEn": "",
-          "explanation": "珍珠白 (Pearl White) + 微量彩虹漸層 (Subtle Rainbow Gradient) + 銀色 (Silver)"
-        },
-        {
-          "termZh": "視覺感受",
-          "termEn": "",
-          "explanation": "輕盈、流動、未來感、脆弱美。"
         }
       ],
       "updatedAt": "2026-08-24T23:33:12.753Z"
@@ -9566,11 +9371,6 @@
           "termZh": "Selective Color (選擇性色彩)",
           "termEn": "",
           "explanation": "這是一個攝影與後製術語，指示 AI 將畫面轉為黑白，但保留特定物體的顏色，創造視覺焦點。"
-        },
-        {
-          "termZh": "下一步",
-          "termEn": "",
-          "explanation": "您想試試看調整這個指令嗎？例如將「紅色飛濺」改為「金色光芒」，或者將人物換成「賽博龐克武士」？我可以為您修改指令。"
         }
       ],
       "updatedAt": "2026-08-24T23:33:14.604Z"
@@ -9866,36 +9666,6 @@
           "termZh": "景泰藍風格",
           "termEn": "Cloisonné style",
           "explanation": "雖然圖中是 3D，但其線條靈感源自這種金屬絲鑲嵌工藝，有助於 AI 理解「金邊包覆紅底」的細節。"
-        },
-        {
-          "termZh": "特徵",
-          "termEn": "",
-          "explanation": "表面通常非常光滑、乾淨，沒有雜訊。"
-        },
-        {
-          "termZh": "常見材質",
-          "termEn": "",
-          "explanation": "光滑的塑料 (Plastic)、磨砂陶瓷 (Matte Ceramic)、高反光金屬 (Glossy Metal)、甚至是半透明的果凍感。"
-        },
-        {
-          "termZh": "對應你的圖片",
-          "termEn": "",
-          "explanation": "你上傳的那匹馬，它的表面不像真的馬毛，而更像是一種光滑的金屬或上了漆的工藝品，這就是典型的 C4D 材質感。"
-        },
-        {
-          "termZh": "特徵",
-          "termEn": "",
-          "explanation": "陰影非常柔和（不會死黑），光線均勻，有一種在專業攝影棚打光的感覺，物體邊緣會有漂亮的「輪廓光」。"
-        },
-        {
-          "termZh": "特徵",
-          "termEn": "",
-          "explanation": "物體具有強烈的體積感（Volume），看起來圓潤飽滿。這在許多現代 3D 插畫、可愛公仔設計（如 Pop Mart 盲盒風格）或動態圖形設計中非常常見。"
-        },
-        {
-          "termZh": "特徵",
-          "termEn": "",
-          "explanation": "顏色飽和度通常較高，看起來鮮豔、年輕、充滿活力，常帶有糖果般的色澤。"
         }
       ],
       "updatedAt": "2026-08-24T23:33:13.022Z"
@@ -9936,13 +9706,7 @@
           "snippet": "流體藝術風格"
         }
       ],
-      "workTerms": [
-        {
-          "termZh": "指畫面中的元素超越現實邏輯（例如",
-          "termEn": "",
-          "explanation": "堅硬的地面融化成液體）。這是告訴 AI：「不要受物理法則限制，創造夢境般的視覺。」"
-        }
-      ],
+      "workTerms": [],
       "updatedAt": "2026-08-24T23:33:11.179Z"
     },
     {
@@ -10360,7 +10124,7 @@
       "termEn": "Masterpiece",
       "category": "構圖鏡頭",
       "explanation": "AI 繪圖模型中的品質提升詞，用於引導模型生成結構更嚴謹、筆觸與細節處理更為成熟的藝術作品。",
-      "count": 83,
+      "count": 84,
       "exampleIds": [
         "1riwoa5_1ANbvdiYVWlUzBbXmU2hRtwS3",
         "1rkShL9W0jJYR1lPQb_7EHphYN6LpIw2k",
@@ -10441,7 +10205,7 @@
       "termEn": "Octane Render",
       "category": "進階渲染",
       "explanation": "這是 3D 繪圖界非常著名的物理渲染引擎。在 AI 繪圖中加入這個詞，會促使 AI 生成具有極高光影真實度、材質質感細膩且帶有高級 3D CG 感覺的圖片，非常適合用來強化材質（如金屬、毛髮、布料）的表現。",
-      "count": 54,
+      "count": 55,
       "exampleIds": [
         "1m-VRfcXBJfwSvQ5GZoEdX2NrcY0Gq4w_",
         "1IfMHR16v05a7NhuPieSU-XvueBVFjDS3",
@@ -10497,7 +10261,7 @@
       "termEn": "8k Resolution",
       "category": "進階渲染",
       "explanation": "這是 AI 繪圖中用來提升整體細節和畫面品質的「咒語」。它能告訴模型：「請用你資料庫裡最高品質、最清晰、細節最豐富的圖庫特徵來生成這張圖片」，從而避免畫面邊緣模糊或粗糙。",
-      "count": 42,
+      "count": 43,
       "exampleIds": [
         "1zs3AHT-_N09ePB-AId8y1DFkICAbdoLf",
         "1-dYnsujaUiXxJ_nbbY59OCDn3CHyM_zB",
@@ -10540,7 +10304,7 @@
       "termEn": "Intricate details",
       "category": "光影氛圍",
       "explanation": "鼓勵 AI 在圖像中加入更多細微的細節，如服裝紋理或配件。",
-      "count": 35,
+      "count": 36,
       "exampleIds": [
         "1gKMgPH4vUBxjhauwnZV_fYUxVCoqKS7F",
         "1XaeZA-N9ynq_F8nK1tSi1tX-Uf_Gjiz7",
@@ -10579,7 +10343,7 @@
       "termEn": "Extremely Detailed / Highly detailed",
       "category": "畫風媒材",
       "explanation": "雖然是鬆散的水彩風格，但小貓的毛髮線條和石頭的紋理其實非常講究。加入此詞可確保 AI 不會因為「水彩」的提示而把細節全部糊在一起。",
-      "count": 34,
+      "count": 35,
       "exampleIds": [
         "1HzButpXKPCEvsPaN0svRCf68n_q6bXly",
         "1uSYbnHJXGM5_9tg-2fc-q1v5BW9aAzJE",
@@ -10616,7 +10380,7 @@
       "termEn": "Watercolor Bloom / Wash / Watercolor Wash",
       "category": "質感技法",
       "explanation": "提示 AI 模仿水分在紙張上擴散、邊緣模糊且顏色自然過渡的效果，這是營造畫面「消散感」的關鍵。",
-      "count": 25,
+      "count": 26,
       "exampleIds": [
         "1Dt06KtnIg6FezQA_jYa9pvHuGoads-63",
         "1LMZQTwoT-J3Q3Z5aQSbPWyRWW4Fcgvg3",
@@ -10649,7 +10413,7 @@
       "termEn": "Wet-on-wet / Wet-on-wet wash / Wet-in-Wet",
       "category": "質感技法",
       "explanation": "這是一種真實的水彩技法，指在已經濕潤的紙張上塗抹顏料。在 AI 繪圖中加入這個詞，可以讓 AI 模擬出邊緣柔和、色彩互相暈染滲透的夢幻效果，這正是原圖中山丘與樹木呈現出來的質感。",
-      "count": 23,
+      "count": 24,
       "exampleIds": [
         "1wgUl1_60JVCvddPfSCM0evgwCGqBd4dZ",
         "16b1e3HfAuUovo0RXimxgajckEYUtWBKj",
@@ -10672,6 +10436,85 @@
         "1fXn3QZsyK1FYuV6CbvYFEth4InIG_bpo",
         "1k8vWxiNunJfUagp8iXMWNQ1sWTcdCmg-",
         "1P7V7DXIdc_OME3V3H9Dd5Nr7iN9vzdSx"
+      ]
+    },
+    {
+      "termKey": "shallow_depth_of_field",
+      "termZh": "淺景深",
+      "termEn": "Shallow Depth of Field / Extremely Shallow Depth of Field",
+      "category": "光影氛圍",
+      "explanation": "指示 AI 將焦點外的背景（如太陽、蘆葦）進行模糊處理，藉此將視覺引導至清晰的主體（蜻蜓）上。",
+      "count": 19,
+      "exampleIds": [
+        "1PthWTC7WVx-u9wqYNfTnoZYfFrV6TMLU",
+        "1gKMgPH4vUBxjhauwnZV_fYUxVCoqKS7F",
+        "1odIlUxz-nYduBlEzQfkWU3Mq9HDh5aGt",
+        "1a3iXMj0gvvdNkqECBL5WPmsp7StiPDDH",
+        "11_1613G8eeWyLWTDvjoK8q3WBXvK25tZ",
+        "1FRwpNFJTw5sLVKAiCjuK2yB1bbWDezzm",
+        "1J_wfgi0TXKjA1UejYk_NmMYb-y7q9Ea2",
+        "1zygHpfvmfdg6udSr4kBm0Sjv70FBX8ne",
+        "1nVb32t4XGmaAAYCfO0RVPan_djN9f_zX",
+        "1V-qGytWBEsl4sKUXk60L6moma5JH9YFC",
+        "1O2MF5h-1eAl5PZji90XGOpi7_50yIi-X",
+        "1y6l5f-whu4KcXpowaZufo_y6f-bhTmnd",
+        "16Xe-1GCvpTJrHrRg564wdQy4iScIKGR6",
+        "1RLnxiMWVYTssuRIaWP8BKRwv-UnXc_LK",
+        "1i1B3brFaWZ1eahaiDzruTZQPTET1buMd",
+        "1a9TWLO5UFk0S-cZGsNzsaQdUkiaWX4Uw"
+      ]
+    },
+    {
+      "termKey": "diffused_light",
+      "termZh": "漫射光",
+      "termEn": "Diffused light",
+      "category": "光影氛圍",
+      "explanation": "指的是像陰天或經過柔光罩過濾後的光線，這能讓畫面看起來沒有生硬的陰影，色彩過渡更平滑，非常適合這種溫馨、治癒系的插畫風格。",
+      "count": 19,
+      "exampleIds": [
+        "1O2MF5h-1eAl5PZji90XGOpi7_50yIi-X",
+        "1DXhV6TzkXHtyBQIM6P5ha_9DMxQ8vdT0",
+        "1rkShL9W0jJYR1lPQb_7EHphYN6LpIw2k",
+        "1eCSoiFFQZCyCXc8aBjc6oN5AOJQgUw0U",
+        "1lyFYjdDjOzpXOLH8u6A41Kl6KksxT-WV",
+        "12ZEsRMWYGtb34SlUNbJHC1YFoSmJ0ZD5",
+        "1xf3leO8Wp9rxfMGowrySfHOWficfZYvY",
+        "1ERCso0oI9daMcn5Gvo2ezz7jPGhrKMH9",
+        "1h-62mVVMPxsXF4Ci5C6xpWOIFjkc2Mbk",
+        "1CtTgOQ8p_Is-MZuu5d2hLOIIWS3ianhv",
+        "1Jlzf8pv14UJzZ1VJwjxro9k6R2FWYcT8",
+        "1DFaxhvqgYDzAe66_QS0LrNUUsWR_EIdY",
+        "1WBvsTtao82HABjJFyTs4Epor46xbNrx6",
+        "1XKbbY3e8wdp6wqKR_avAwBA1BhjSEMRn",
+        "1t-tkyf8TgVpunrc51D3LfyZPXOHI8UVX",
+        "1m5pCIu3UhsA9g7ROUKdiDObJoH0Mkg1R"
+      ]
+    },
+    {
+      "termKey": "surrealism",
+      "termZh": "超現實主義",
+      "termEn": "Surrealism",
+      "category": "畫風媒材",
+      "explanation": "打破現實邏輯的藝術流派，將潛意識、夢境或不可能同時存在的事物（如在車廂中游動的魚骨、香蕉化身的魚鰭）融合在一起，呈現奇異而具哲思的意境。",
+      "count": 19,
+      "exampleIds": [
+        "1IfMHR16v05a7NhuPieSU-XvueBVFjDS3",
+        "1eCSoiFFQZCyCXc8aBjc6oN5AOJQgUw0U",
+        "1cBVDVcBWg9GvOEVm_DWLZ6ot4vKTxlif",
+        "1oWX8P7FWGc0Kcza0V2Z34fL6869qtS2t",
+        "1EiZKBK0Gk8gYN_v4uXxNO6ML3AHSse39",
+        "1ya2C3yey1P0AWIkHFA7HIQ2gW22SL87T",
+        "1ysMXEBzZ6OtDud1O6Vt1QhX9mpYXwVC7",
+        "1E_WHiAREZWGsOl1FiIyKq0uyyTCI36Ui",
+        "1bvdYA9ygdgsU4xBGNa-3x3Pa8MTI2dQy",
+        "1FLIN04_uPSxHylU7Cnx7Uva5S735jkUy",
+        "1rLghUUYBAIo3AfN9ywlvVy5lN6IVzHJg",
+        "1HuChIpor9K7xydyoZsBCUrd_nglzQ7xs",
+        "1-fpVbZ8trTLIeoyP3bnLOHqpzJMKasAt",
+        "1CdZaTIryJKnmUdmaH1bH1550y3mQs5eu",
+        "1zM5LbuB8Xe4VtpfTaeL3nP4h5y6v3ZSE",
+        "1o4-pplE0MTwTBrkHoRjYJXfR-2JB0eSw",
+        "1IpCdgftZuR--t8QHQmlBCcqQPCc3Sx1Y"
       ]
     },
     {
@@ -10703,91 +10546,12 @@
       ]
     },
     {
-      "termKey": "shallow_depth_of_field",
-      "termZh": "淺景深",
-      "termEn": "Shallow Depth of Field / Extremely Shallow Depth of Field",
-      "category": "光影氛圍",
-      "explanation": "指示 AI 將焦點外的背景（如太陽、蘆葦）進行模糊處理，藉此將視覺引導至清晰的主體（蜻蜓）上。",
-      "count": 18,
-      "exampleIds": [
-        "1PthWTC7WVx-u9wqYNfTnoZYfFrV6TMLU",
-        "1gKMgPH4vUBxjhauwnZV_fYUxVCoqKS7F",
-        "1odIlUxz-nYduBlEzQfkWU3Mq9HDh5aGt",
-        "1a3iXMj0gvvdNkqECBL5WPmsp7StiPDDH",
-        "11_1613G8eeWyLWTDvjoK8q3WBXvK25tZ",
-        "1FRwpNFJTw5sLVKAiCjuK2yB1bbWDezzm",
-        "1J_wfgi0TXKjA1UejYk_NmMYb-y7q9Ea2",
-        "1zygHpfvmfdg6udSr4kBm0Sjv70FBX8ne",
-        "1nVb32t4XGmaAAYCfO0RVPan_djN9f_zX",
-        "1V-qGytWBEsl4sKUXk60L6moma5JH9YFC",
-        "1O2MF5h-1eAl5PZji90XGOpi7_50yIi-X",
-        "1y6l5f-whu4KcXpowaZufo_y6f-bhTmnd",
-        "16Xe-1GCvpTJrHrRg564wdQy4iScIKGR6",
-        "1RLnxiMWVYTssuRIaWP8BKRwv-UnXc_LK",
-        "1i1B3brFaWZ1eahaiDzruTZQPTET1buMd",
-        "1a9TWLO5UFk0S-cZGsNzsaQdUkiaWX4Uw"
-      ]
-    },
-    {
-      "termKey": "diffused_light",
-      "termZh": "漫射光",
-      "termEn": "Diffused light",
-      "category": "光影氛圍",
-      "explanation": "指的是像陰天或經過柔光罩過濾後的光線，這能讓畫面看起來沒有生硬的陰影，色彩過渡更平滑，非常適合這種溫馨、治癒系的插畫風格。",
-      "count": 18,
-      "exampleIds": [
-        "1O2MF5h-1eAl5PZji90XGOpi7_50yIi-X",
-        "1DXhV6TzkXHtyBQIM6P5ha_9DMxQ8vdT0",
-        "1rkShL9W0jJYR1lPQb_7EHphYN6LpIw2k",
-        "1eCSoiFFQZCyCXc8aBjc6oN5AOJQgUw0U",
-        "1lyFYjdDjOzpXOLH8u6A41Kl6KksxT-WV",
-        "12ZEsRMWYGtb34SlUNbJHC1YFoSmJ0ZD5",
-        "1xf3leO8Wp9rxfMGowrySfHOWficfZYvY",
-        "1ERCso0oI9daMcn5Gvo2ezz7jPGhrKMH9",
-        "1h-62mVVMPxsXF4Ci5C6xpWOIFjkc2Mbk",
-        "1CtTgOQ8p_Is-MZuu5d2hLOIIWS3ianhv",
-        "1Jlzf8pv14UJzZ1VJwjxro9k6R2FWYcT8",
-        "1DFaxhvqgYDzAe66_QS0LrNUUsWR_EIdY",
-        "1WBvsTtao82HABjJFyTs4Epor46xbNrx6",
-        "1XKbbY3e8wdp6wqKR_avAwBA1BhjSEMRn",
-        "1t-tkyf8TgVpunrc51D3LfyZPXOHI8UVX",
-        "1m5pCIu3UhsA9g7ROUKdiDObJoH0Mkg1R"
-      ]
-    },
-    {
-      "termKey": "surrealism",
-      "termZh": "超現實主義",
-      "termEn": "Surrealism",
-      "category": "畫風媒材",
-      "explanation": "打破現實邏輯的藝術流派，將潛意識、夢境或不可能同時存在的事物（如在車廂中游動的魚骨、香蕉化身的魚鰭）融合在一起，呈現奇異而具哲思的意境。",
-      "count": 18,
-      "exampleIds": [
-        "1IfMHR16v05a7NhuPieSU-XvueBVFjDS3",
-        "1eCSoiFFQZCyCXc8aBjc6oN5AOJQgUw0U",
-        "1cBVDVcBWg9GvOEVm_DWLZ6ot4vKTxlif",
-        "1oWX8P7FWGc0Kcza0V2Z34fL6869qtS2t",
-        "1EiZKBK0Gk8gYN_v4uXxNO6ML3AHSse39",
-        "1ya2C3yey1P0AWIkHFA7HIQ2gW22SL87T",
-        "1ysMXEBzZ6OtDud1O6Vt1QhX9mpYXwVC7",
-        "1E_WHiAREZWGsOl1FiIyKq0uyyTCI36Ui",
-        "1bvdYA9ygdgsU4xBGNa-3x3Pa8MTI2dQy",
-        "1FLIN04_uPSxHylU7Cnx7Uva5S735jkUy",
-        "1rLghUUYBAIo3AfN9ywlvVy5lN6IVzHJg",
-        "1HuChIpor9K7xydyoZsBCUrd_nglzQ7xs",
-        "1-fpVbZ8trTLIeoyP3bnLOHqpzJMKasAt",
-        "1CdZaTIryJKnmUdmaH1bH1550y3mQs5eu",
-        "1zM5LbuB8Xe4VtpfTaeL3nP4h5y6v3ZSE",
-        "1o4-pplE0MTwTBrkHoRjYJXfR-2JB0eSw",
-        "1IpCdgftZuR--t8QHQmlBCcqQPCc3Sx1Y"
-      ]
-    },
-    {
       "termKey": "expressionism",
       "termZh": "表現主義",
       "termEn": "Expressionism",
       "category": "畫風媒材",
       "explanation": "一種藝術風格，強調表達藝術家的主觀情感和內心體驗，而不是客觀地再現現實。通常使用大膽的色彩和變形的形狀。",
-      "count": 17,
+      "count": 18,
       "exampleIds": [
         "1utTyYYGk9j1HdjS1_G2n_ncEgyRlVrZp",
         "1WEK-_ccC5TFK68-G0ZEKgxbB49nf1v7G",
@@ -10810,7 +10574,7 @@
       "termEn": "Impasto",
       "category": "質感技法",
       "explanation": "繪畫領域的專業術語，指將顏料（通常是油畫或壓克力）非常濃厚地塗抹在畫布上，厚到可以看見畫筆或畫刀的立體軌跡。在 AI 繪圖中加入這個詞，能讓畫面產生極強的「3D 立體凹凸質感」。",
-      "count": 16,
+      "count": 17,
       "exampleIds": [
         "1UVniXZDhg1s8ojS6e-_lwqNWoJiRQunW",
         "1WEK-_ccC5TFK68-G0ZEKgxbB49nf1v7G",
@@ -10882,7 +10646,7 @@
       "termEn": "Mixed Media",
       "category": "畫風媒材",
       "explanation": "告訴 AI 不要侷限於單一畫風（如純攝影或純油畫），允許畫面中同時出現線條草稿、立體渲染和水彩潑墨等多種藝術手法。",
-      "count": 14,
+      "count": 15,
       "exampleIds": [
         "1E_WHiAREZWGsOl1FiIyKq0uyyTCI36Ui",
         "1eCSoiFFQZCyCXc8aBjc6oN5AOJQgUw0U",
@@ -10905,7 +10669,7 @@
       "termEn": "Abstract Expressionism",
       "category": "質感技法",
       "explanation": "20世紀中葉的一種藝術運動，不以描繪具體物象為目標，而是透過點、線、面、色彩和筆觸來傳達強烈的情感和動態能量。這能定調 AI 生成時的狂野氛圍。",
-      "count": 12,
+      "count": 13,
       "exampleIds": [
         "1WEK-_ccC5TFK68-G0ZEKgxbB49nf1v7G",
         "1EI4EzHwJm2TRXe4OeRiSd60OI--cYZKj",
@@ -10916,6 +10680,26 @@
         "1AjTFGlq2xj1gi31Mxl87kLc7EM9p21WQ",
         "1bwbK27V3r2vKs2Dy7xUDdC8Hq0u2iA-i",
         "10kbpEPNnlHd3FJErXqcbrj4azC78K95_"
+      ]
+    },
+    {
+      "termKey": "watercolor",
+      "termZh": "透明水彩",
+      "termEn": "Watercolor",
+      "category": "光影氛圍",
+      "explanation": "一種利用水調和透明顏料的繪畫媒介，強調顏色的透明重疊、水分流動滲透與紙張底色透光的明亮感。",
+      "count": 13,
+      "exampleIds": [
+        "13yRLi6FemhLOrqIQq7pvByS3bBOOif_M",
+        "1wgUl1_60JVCvddPfSCM0evgwCGqBd4dZ",
+        "10dy290mOlWl49Cl1cVNRGlrt0N-TG92g",
+        "17LKi6k51hGdgFWIVCjeldoVkn_aW4nCe",
+        "1vHZTuPkZDqtpuS-zdz4-HuMM9mKrL8W3",
+        "1yRzF17tgb8ds8fPxEYXuTcMxxSVL4aIv",
+        "1x5OfC7zZqmmu4Qy-GHLdyNQx6_0Rl2El",
+        "1LMZQTwoT-J3Q3Z5aQSbPWyRWW4Fcgvg3",
+        "1fXn3QZsyK1FYuV6CbvYFEth4InIG_bpo",
+        "1XKbbY3e8wdp6wqKR_avAwBA1BhjSEMRn"
       ]
     },
     {
@@ -10940,32 +10724,12 @@
       ]
     },
     {
-      "termKey": "watercolor",
-      "termZh": "透明水彩",
-      "termEn": "Watercolor",
-      "category": "光影氛圍",
-      "explanation": "一種利用水調和透明顏料的繪畫媒介，強調顏色的透明重疊、水分流動滲透與紙張底色透光的明亮感。",
-      "count": 12,
-      "exampleIds": [
-        "13yRLi6FemhLOrqIQq7pvByS3bBOOif_M",
-        "1wgUl1_60JVCvddPfSCM0evgwCGqBd4dZ",
-        "10dy290mOlWl49Cl1cVNRGlrt0N-TG92g",
-        "17LKi6k51hGdgFWIVCjeldoVkn_aW4nCe",
-        "1vHZTuPkZDqtpuS-zdz4-HuMM9mKrL8W3",
-        "1yRzF17tgb8ds8fPxEYXuTcMxxSVL4aIv",
-        "1x5OfC7zZqmmu4Qy-GHLdyNQx6_0Rl2El",
-        "1LMZQTwoT-J3Q3Z5aQSbPWyRWW4Fcgvg3",
-        "1fXn3QZsyK1FYuV6CbvYFEth4InIG_bpo",
-        "1XKbbY3e8wdp6wqKR_avAwBA1BhjSEMRn"
-      ]
-    },
-    {
       "termKey": "macro_photography",
       "termZh": "微距攝影",
       "termEn": "Macro Photography",
       "category": "光影氛圍",
       "explanation": "模擬相機靠近微小物體拍攝的效果，通常會帶有輕微的景深（背景邊緣微糊），這能讓畫面中的纖維和顆粒感顯得更加巨大且具震撼力。",
-      "count": 10,
+      "count": 11,
       "exampleIds": [
         "1uW-5Z5a6Rb9kSaVE8YTOsy8uOlxTXSTF",
         "1J_wfgi0TXKjA1UejYk_NmMYb-y7q9Ea2",
@@ -10984,7 +10748,7 @@
       "termEn": "Wet-on-wet technique / Wet-on-Wet",
       "category": "質感技法",
       "explanation": "水彩畫中趁紙張或底色未乾時疊加顏料的技法，能讓色彩自然擴散與交融，常用於樹冠綠蔭、遠景與天空的柔和過渡。",
-      "count": 10,
+      "count": 11,
       "exampleIds": [
         "1fXn3QZsyK1FYuV6CbvYFEth4InIG_bpo",
         "1P7V7DXIdc_OME3V3H9Dd5Nr7iN9vzdSx",
@@ -10995,6 +10759,62 @@
         "1C3E9S7TbAe9wXhciOEY9FdwR3RBfNSKi",
         "1x5OfC7zZqmmu4Qy-GHLdyNQx6_0Rl2El",
         "1nUuh2OqQ-aT9TZexBSkGla5Gytu9mvCF"
+      ]
+    },
+    {
+      "termKey": "3d_render",
+      "termZh": "3D渲染",
+      "termEn": "3D Render",
+      "category": "進階渲染",
+      "explanation": "使平面的動漫角色帶有真實的體積與厚度。",
+      "count": 10,
+      "exampleIds": [
+        "1zs3AHT-_N09ePB-AId8y1DFkICAbdoLf",
+        "1odIlUxz-nYduBlEzQfkWU3Mq9HDh5aGt",
+        "1bdqFh9R9ctB35-3jqR_rpzxUvT3bIeZL",
+        "11Fxf7sKXUJbfSX5ukL4kgObPW3fDAUFI",
+        "1iRHS_RT3IX8wM1fMUvx3SmftWuQ1HDJh",
+        "1FocknLbLKBdsCupjRlh9Lm_1KutJa_kz",
+        "1zM5LbuB8Xe4VtpfTaeL3nP4h5y6v3ZSE",
+        "1XzZghZtNXLPnGqN0iRb34-W8kzeLFV9W",
+        "1m5pCIu3UhsA9g7ROUKdiDObJoH0Mkg1R"
+      ]
+    },
+    {
+      "termKey": "bokeh",
+      "termZh": "柔焦",
+      "termEn": "Bokeh",
+      "category": "光影氛圍",
+      "explanation": "攝影學術語，指鏡頭失焦時產生的模糊光斑效果。使用這個詞能讓背景產生漂亮的模糊光圈，從而將視覺焦點強烈地集中在清晰的主體上，增添畫面的電影感與專業度。",
+      "count": 10,
+      "exampleIds": [
+        "1OzUpJWl7hoX1Kp7kDzE67K87E8o1b8mT",
+        "11_1613G8eeWyLWTDvjoK8q3WBXvK25tZ",
+        "1C3E9S7TbAe9wXhciOEY9FdwR3RBfNSKi",
+        "1CdZaTIryJKnmUdmaH1bH1550y3mQs5eu",
+        "16Xe-1GCvpTJrHrRg564wdQy4iScIKGR6",
+        "1V-qGytWBEsl4sKUXk60L6moma5JH9YFC",
+        "1gKMgPH4vUBxjhauwnZV_fYUxVCoqKS7F",
+        "1480Xteo_jR5-wi2VJfcDmf9WUBc1vGlE"
+      ]
+    },
+    {
+      "termKey": "conceptual_art",
+      "termZh": "概念藝術",
+      "termEn": "Conceptual Art / Concept Art",
+      "category": "構圖鏡頭",
+      "explanation": "這個詞彙能讓 AI 知道這是一張偏向角色設定草圖的作品，通常會帶有乾淨的背景，讓視覺焦點完全集中在角色的設計與材質表現上。",
+      "count": 10,
+      "exampleIds": [
+        "1PjRl0ZuEiSg3jMeKPNXlDoODa610tRSn",
+        "1SCJ7svgbE2_vrRZ3_N7n_nNVtPkDF0dm",
+        "1hMOM8LGZOS0AbQaAuZiDKYIkV56QijhD",
+        "1E_WHiAREZWGsOl1FiIyKq0uyyTCI36Ui",
+        "1OzUpJWl7hoX1Kp7kDzE67K87E8o1b8mT",
+        "1XaF65ZtbN7Dc5Fm0qBoaPUXxU6aBynpP",
+        "18tF71N3zV6tov2aH-Wyi4s-sVzjxMhsh",
+        "1OqK_Dl6oIo9e3DOjekIrn8pXYcHydf5D",
+        "1sZNP3xPWtwvI89NiZHXOLOumNMHkPIYP"
       ]
     },
     {
@@ -11016,68 +10836,12 @@
       ]
     },
     {
-      "termKey": "3d_render",
-      "termZh": "3D渲染",
-      "termEn": "3D Render",
-      "category": "進階渲染",
-      "explanation": "使平面的動漫角色帶有真實的體積與厚度。",
-      "count": 9,
-      "exampleIds": [
-        "1zs3AHT-_N09ePB-AId8y1DFkICAbdoLf",
-        "1odIlUxz-nYduBlEzQfkWU3Mq9HDh5aGt",
-        "1bdqFh9R9ctB35-3jqR_rpzxUvT3bIeZL",
-        "11Fxf7sKXUJbfSX5ukL4kgObPW3fDAUFI",
-        "1iRHS_RT3IX8wM1fMUvx3SmftWuQ1HDJh",
-        "1FocknLbLKBdsCupjRlh9Lm_1KutJa_kz",
-        "1zM5LbuB8Xe4VtpfTaeL3nP4h5y6v3ZSE",
-        "1XzZghZtNXLPnGqN0iRb34-W8kzeLFV9W",
-        "1m5pCIu3UhsA9g7ROUKdiDObJoH0Mkg1R"
-      ]
-    },
-    {
-      "termKey": "bokeh",
-      "termZh": "柔焦",
-      "termEn": "Bokeh",
-      "category": "光影氛圍",
-      "explanation": "攝影學術語，指鏡頭失焦時產生的模糊光斑效果。使用這個詞能讓背景產生漂亮的模糊光圈，從而將視覺焦點強烈地集中在清晰的主體上，增添畫面的電影感與專業度。",
-      "count": 9,
-      "exampleIds": [
-        "1OzUpJWl7hoX1Kp7kDzE67K87E8o1b8mT",
-        "11_1613G8eeWyLWTDvjoK8q3WBXvK25tZ",
-        "1C3E9S7TbAe9wXhciOEY9FdwR3RBfNSKi",
-        "1CdZaTIryJKnmUdmaH1bH1550y3mQs5eu",
-        "16Xe-1GCvpTJrHrRg564wdQy4iScIKGR6",
-        "1V-qGytWBEsl4sKUXk60L6moma5JH9YFC",
-        "1gKMgPH4vUBxjhauwnZV_fYUxVCoqKS7F",
-        "1480Xteo_jR5-wi2VJfcDmf9WUBc1vGlE"
-      ]
-    },
-    {
-      "termKey": "conceptual_art",
-      "termZh": "概念藝術",
-      "termEn": "Conceptual Art / Concept Art",
-      "category": "構圖鏡頭",
-      "explanation": "這個詞彙能讓 AI 知道這是一張偏向角色設定草圖的作品，通常會帶有乾淨的背景，讓視覺焦點完全集中在角色的設計與材質表現上。",
-      "count": 9,
-      "exampleIds": [
-        "1PjRl0ZuEiSg3jMeKPNXlDoODa610tRSn",
-        "1SCJ7svgbE2_vrRZ3_N7n_nNVtPkDF0dm",
-        "1hMOM8LGZOS0AbQaAuZiDKYIkV56QijhD",
-        "1E_WHiAREZWGsOl1FiIyKq0uyyTCI36Ui",
-        "1OzUpJWl7hoX1Kp7kDzE67K87E8o1b8mT",
-        "1XaF65ZtbN7Dc5Fm0qBoaPUXxU6aBynpP",
-        "18tF71N3zV6tov2aH-Wyi4s-sVzjxMhsh",
-        "1OqK_Dl6oIo9e3DOjekIrn8pXYcHydf5D",
-        "1sZNP3xPWtwvI89NiZHXOLOumNMHkPIYP"
-      ]
-    },
-    {
       "termKey": "cinematic_lighting",
       "termZh": "電影級光影",
       "termEn": "Cinematic lighting",
       "category": "光影氛圍",
       "explanation": "強化環境光的層次、畫框背後的自然陰影與大理石地面的光澤反射，提升真實感。",
-      "count": 9,
+      "count": 10,
       "exampleIds": [
         "1gKMgPH4vUBxjhauwnZV_fYUxVCoqKS7F",
         "1rkShL9W0jJYR1lPQb_7EHphYN6LpIw2k",
@@ -11095,7 +10859,7 @@
       "termEn": "Minimalism",
       "category": "構圖鏡頭",
       "explanation": "確保畫面留白充足，避免生成複雜的地景或多餘的植物。",
-      "count": 7,
+      "count": 8,
       "exampleIds": [
         "1oWX8P7FWGc0Kcza0V2Z34fL6869qtS2t",
         "19dQJV4oF1VOtUuvvjWRiCU3IO-ISqO_O",
@@ -11104,6 +10868,54 @@
         "1TO2jBEuD_4WGJR2xBa2FDb4KERsq2Tmq",
         "1gKMgPH4vUBxjhauwnZV_fYUxVCoqKS7F",
         "1Dt06KtnIg6FezQA_jYa9pvHuGoads-63"
+      ]
+    },
+    {
+      "termKey": "pen_and_wash_ink_and_wash",
+      "termZh": "鋼筆淡彩",
+      "termEn": "Pen and wash / Ink and wash / Line and Wash / Pen and Wash / Line and Wash",
+      "category": "質感技法",
+      "explanation": "這是一種結合了硬筆（如鋼筆、代針筆）的俐落線條與水彩的柔和暈染的繪畫風格。加入這個詞，AI 就會知道要先畫出物體的輪廓線，再鋪上顏色，而不是生成純寫實的照片或純油畫。",
+      "count": 8,
+      "exampleIds": [
+        "1obGb68FcREC5tfyOz22QPUoy4U_zSbl4",
+        "1DFaxhvqgYDzAe66_QS0LrNUUsWR_EIdY",
+        "1XKbbY3e8wdp6wqKR_avAwBA1BhjSEMRn",
+        "1nUuh2OqQ-aT9TZexBSkGla5Gytu9mvCF",
+        "1P7V7DXIdc_OME3V3H9Dd5Nr7iN9vzdSx",
+        "10sqhPeQEC_mN7gytOwU0fwDZ8ylJn5Pq"
+      ]
+    },
+    {
+      "termKey": "volumetric_lighting",
+      "termZh": "體積光",
+      "termEn": "Volumetric Lighting",
+      "category": "光影氛圍",
+      "explanation": "渲染術語。用來產生光線穿透空氣介質時的「光束感」或「霧氣透光感」，能大幅提升畫面的史詩與立體感。",
+      "count": 8,
+      "exampleIds": [
+        "1UiezztoTFAiSSlWn19chhs1AY3o_fzrT",
+        "1sZNP3xPWtwvI89NiZHXOLOumNMHkPIYP",
+        "1th-owwwJX2OpWToVEpWkm5GatVSyR8ft",
+        "1UVniXZDhg1s8ojS6e-_lwqNWoJiRQunW",
+        "1-7mY_OA2nv1y-Q0MW9e_nHSUYr1k-wRW",
+        "1TIGaXhMFY-B2Ky-NmIVroP1gnP9yz6hs"
+      ]
+    },
+    {
+      "termKey": "watercolor_splatter",
+      "termZh": "水彩潑墨",
+      "termEn": "Watercolor Splatter / Watercolor Splashes",
+      "category": "質感技法",
+      "explanation": "指的是像水彩隨意灑在紙上形成的點狀或塊狀效果，增加動態感。",
+      "count": 7,
+      "exampleIds": [
+        "1UMFsLOwwpGuLUQGRmdFv3NxnmoaF9eCl",
+        "1qzZmtxsmncLv92FD7VBQFeISkyPsF5hq",
+        "10dy290mOlWl49Cl1cVNRGlrt0N-TG92g",
+        "1pziHVw8lrb0WTbkaLsWIK9ePgq56pJmN",
+        "1lyFYjdDjOzpXOLH8u6A41Kl6KksxT-WV",
+        "1Nq1yGmkKvGrao5-Ex4-Ujqi7bNTgvohP"
       ]
     },
     {
@@ -11123,6 +10935,22 @@
       ]
     },
     {
+      "termKey": "ink_splatter_drips",
+      "termZh": "潑墨飛濺",
+      "termEn": "Ink Splatter & Drips / Ink Splatters",
+      "category": "畫風媒材",
+      "explanation": "源自傳統潑墨山水與現代表現主義繪畫的手法，在前景刻意保留的不規則墨點與水漬，為畫面注入即興手作感與動態張力。",
+      "count": 7,
+      "exampleIds": [
+        "18ne-Ob5Sdjov5Mb18CQifh-9oR7X-Utt",
+        "1UGi0okBC5-8NJyxhrOSJ8uLpl73WeZqE",
+        "1JVqpzAUjEt1dfjcNXXuvD7O24iWtOxl0",
+        "1obGb68FcREC5tfyOz22QPUoy4U_zSbl4",
+        "11Ytm2sI_ukAMnkWTcWoPIOCRqfFtnA97",
+        "1nUuh2OqQ-aT9TZexBSkGla5Gytu9mvCF"
+      ]
+    },
+    {
       "termKey": "airiness_negative_space",
       "termZh": "空氣感",
       "termEn": "Airiness / Negative Space",
@@ -11138,67 +10966,47 @@
       ]
     },
     {
-      "termKey": "pen_and_wash_ink_and_wash",
-      "termZh": "鋼筆淡彩",
-      "termEn": "Pen and wash / Ink and wash / Line and Wash / Pen and Wash / Line and Wash",
-      "category": "質感技法",
-      "explanation": "這是一種結合了硬筆（如鋼筆、代針筆）的俐落線條與水彩的柔和暈染的繪畫風格。加入這個詞，AI 就會知道要先畫出物體的輪廓線，再鋪上顏色，而不是生成純寫實的照片或純油畫。",
-      "count": 7,
-      "exampleIds": [
-        "1obGb68FcREC5tfyOz22QPUoy4U_zSbl4",
-        "1DFaxhvqgYDzAe66_QS0LrNUUsWR_EIdY",
-        "1XKbbY3e8wdp6wqKR_avAwBA1BhjSEMRn",
-        "1nUuh2OqQ-aT9TZexBSkGla5Gytu9mvCF",
-        "1P7V7DXIdc_OME3V3H9Dd5Nr7iN9vzdSx",
-        "10sqhPeQEC_mN7gytOwU0fwDZ8ylJn5Pq"
-      ]
-    },
-    {
-      "termKey": "volumetric_lighting",
-      "termZh": "體積光",
-      "termEn": "Volumetric Lighting",
-      "category": "光影氛圍",
-      "explanation": "渲染術語。用來產生光線穿透空氣介質時的「光束感」或「霧氣透光感」，能大幅提升畫面的史詩與立體感。",
-      "count": 7,
-      "exampleIds": [
-        "1UiezztoTFAiSSlWn19chhs1AY3o_fzrT",
-        "1sZNP3xPWtwvI89NiZHXOLOumNMHkPIYP",
-        "1th-owwwJX2OpWToVEpWkm5GatVSyR8ft",
-        "1UVniXZDhg1s8ojS6e-_lwqNWoJiRQunW",
-        "1-7mY_OA2nv1y-Q0MW9e_nHSUYr1k-wRW",
-        "1TIGaXhMFY-B2Ky-NmIVroP1gnP9yz6hs"
-      ]
-    },
-    {
-      "termKey": "watercolor_splatter",
-      "termZh": "水彩潑墨",
-      "termEn": "Watercolor Splatter / Watercolor Splashes",
-      "category": "質感技法",
-      "explanation": "指的是像水彩隨意灑在紙上形成的點狀或塊狀效果，增加動態感。",
-      "count": 6,
-      "exampleIds": [
-        "1UMFsLOwwpGuLUQGRmdFv3NxnmoaF9eCl",
-        "1qzZmtxsmncLv92FD7VBQFeISkyPsF5hq",
-        "10dy290mOlWl49Cl1cVNRGlrt0N-TG92g",
-        "1pziHVw8lrb0WTbkaLsWIK9ePgq56pJmN",
-        "1lyFYjdDjOzpXOLH8u6A41Kl6KksxT-WV",
-        "1Nq1yGmkKvGrao5-Ex4-Ujqi7bNTgvohP"
-      ]
-    },
-    {
-      "termKey": "ink_splatter_drips",
-      "termZh": "潑墨飛濺",
-      "termEn": "Ink Splatter & Drips / Ink Splatters",
+      "termKey": "ink_lines",
+      "termZh": "墨水線條",
+      "termEn": "Ink lines",
       "category": "畫風媒材",
-      "explanation": "源自傳統潑墨山水與現代表現主義繪畫的手法，在前景刻意保留的不規則墨點與水漬，為畫面注入即興手作感與動態張力。",
+      "explanation": "確保 AI 生成帶有粗獷、不規則的黑色輪廓線，增強插畫的隨性與生動感。",
       "count": 6,
       "exampleIds": [
-        "18ne-Ob5Sdjov5Mb18CQifh-9oR7X-Utt",
-        "1UGi0okBC5-8NJyxhrOSJ8uLpl73WeZqE",
-        "1JVqpzAUjEt1dfjcNXXuvD7O24iWtOxl0",
-        "1obGb68FcREC5tfyOz22QPUoy4U_zSbl4",
-        "11Ytm2sI_ukAMnkWTcWoPIOCRqfFtnA97",
-        "1nUuh2OqQ-aT9TZexBSkGla5Gytu9mvCF"
+        "1SFkWTb8MlhBMu4uTdPhJvk5qBvTNfwOo",
+        "10dy290mOlWl49Cl1cVNRGlrt0N-TG92g",
+        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj",
+        "1npfcF8jF46MsGd-XoBAd0vUDD6xkpqqZ",
+        "1Mk9_gXxmgpnL38HvS7BMrzEeuRuj2FT5"
+      ]
+    },
+    {
+      "termKey": "fluid_art",
+      "termZh": "流體藝術",
+      "termEn": "Fluid Art",
+      "category": "構圖鏡頭",
+      "explanation": "幫助 AI 理解畫面中衣服與頭髮如液體般流動、無固定形狀的動態感。",
+      "count": 6,
+      "exampleIds": [
+        "1UVniXZDhg1s8ojS6e-_lwqNWoJiRQunW",
+        "1xf3leO8Wp9rxfMGowrySfHOWficfZYvY",
+        "1EiZKBK0Gk8gYN_v4uXxNO6ML3AHSse39",
+        "1UGi0okBC5-8NJyxhrOSJ8uLpl73WeZqE"
+      ]
+    },
+    {
+      "termKey": "double_exposure",
+      "termZh": "雙重曝光",
+      "termEn": "Double Exposure",
+      "category": "光影氛圍",
+      "explanation": "原本是攝影技巧，將兩個影像重疊。在 AI 繪圖中，使用這個詞可以促使 AI 將「人物輪廓」與「風景」完美融合，非常適合用來表達人物的內心世界或複雜的記憶。",
+      "count": 6,
+      "exampleIds": [
+        "1E_WHiAREZWGsOl1FiIyKq0uyyTCI36Ui",
+        "1qzZmtxsmncLv92FD7VBQFeISkyPsF5hq",
+        "1rLghUUYBAIo3AfN9ywlvVy5lN6IVzHJg",
+        "1IpCdgftZuR--t8QHQmlBCcqQPCc3Sx1Y",
+        "1CtTgOQ8p_Is-MZuu5d2hLOIIWS3ianhv"
       ]
     },
     {
@@ -11246,32 +11054,70 @@
       ]
     },
     {
-      "termKey": "ink_lines",
-      "termZh": "墨水線條",
-      "termEn": "Ink lines",
-      "category": "畫風媒材",
-      "explanation": "確保 AI 生成帶有粗獷、不規則的黑色輪廓線，增強插畫的隨性與生動感。",
+      "termKey": "palette_knife",
+      "termZh": "刮刀筆觸",
+      "termEn": "Palette Knife",
+      "category": "質感技法",
+      "explanation": "提示 AI 模擬畫家用金屬刮刀塗抹顏料的效果，能產生邊緣銳利、塊面分明的粗獷肌理。",
       "count": 5,
       "exampleIds": [
-        "1SFkWTb8MlhBMu4uTdPhJvk5qBvTNfwOo",
-        "10dy290mOlWl49Cl1cVNRGlrt0N-TG92g",
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj",
-        "1npfcF8jF46MsGd-XoBAd0vUDD6xkpqqZ",
-        "1Mk9_gXxmgpnL38HvS7BMrzEeuRuj2FT5"
+        "1zCAO1OnZFqM5hxtTJtk2zsw0gzs0BnNN",
+        "19dQJV4oF1VOtUuvvjWRiCU3IO-ISqO_O",
+        "1Fk6a9wUl49YtQV3DuCU60VUFMiimWkoY"
       ]
     },
     {
-      "termKey": "fluid_art",
-      "termZh": "流體藝術",
-      "termEn": "Fluid Art",
-      "category": "構圖鏡頭",
-      "explanation": "幫助 AI 理解畫面中衣服與頭髮如液體般流動、無固定形狀的動態感。",
+      "termKey": "ink_splatter",
+      "termZh": "墨水飛濺",
+      "termEn": "Ink splatter / Ink splatters",
+      "category": "畫風媒材",
+      "explanation": "這是水彩或墨水畫中常見的一種技法（用筆刷敲擊灑出墨點）。在 AI 繪圖中，加入這個詞可以打破畫面的過度完美感，增加手繪的真實度、隨性與藝術張力。",
       "count": 5,
       "exampleIds": [
-        "1UVniXZDhg1s8ojS6e-_lwqNWoJiRQunW",
-        "1xf3leO8Wp9rxfMGowrySfHOWficfZYvY",
-        "1EiZKBK0Gk8gYN_v4uXxNO6ML3AHSse39",
-        "1UGi0okBC5-8NJyxhrOSJ8uLpl73WeZqE"
+        "1riwoa5_1ANbvdiYVWlUzBbXmU2hRtwS3",
+        "1obGb68FcREC5tfyOz22QPUoy4U_zSbl4",
+        "10dy290mOlWl49Cl1cVNRGlrt0N-TG92g"
+      ]
+    },
+    {
+      "termKey": "ink_splatters",
+      "termZh": "墨滴飛濺",
+      "termEn": "Ink Splatters",
+      "category": "畫風媒材",
+      "explanation": "用來生成畫面周圍那些看似隨機的顏料飛濺點。這能大幅增加畫面的動態張力，並強化手繪的真實粗糙感。",
+      "count": 5,
+      "exampleIds": [
+        "10vGdUdcWiF0-H80Fg275Sq-K0Ry0nsRS",
+        "1Fcxzr6zSCyj5YheXCjIujbabTpJ3-cCV",
+        "1obGb68FcREC5tfyOz22QPUoy4U_zSbl4",
+        "1Fk6a9wUl49YtQV3DuCU60VUFMiimWkoY"
+      ]
+    },
+    {
+      "termKey": "景深效果",
+      "termZh": "景深效果",
+      "termEn": "",
+      "category": "光影氛圍",
+      "explanation": "讓主體（花朵）清晰，同時保持背景（牆面和影子）有自然的層次感。",
+      "count": 5,
+      "exampleIds": [
+        "1Gx1YCVG0sn5RiWqRDtItAFhHFOWqujvP",
+        "1nVb32t4XGmaAAYCfO0RVPan_djN9f_zX",
+        "1OzUpJWl7hoX1Kp7kDzE67K87E8o1b8mT",
+        "1zygHpfvmfdg6udSr4kBm0Sjv70FBX8ne"
+      ]
+    },
+    {
+      "termKey": "splatter",
+      "termZh": "濺漬",
+      "termEn": "Splatter",
+      "category": "畫風媒材",
+      "explanation": "這是生成畫面中那些大小不一的紅色與黑色斑點的關鍵詞，能大幅增加畫面的動態感與隨性不羈的藝術氣息。",
+      "count": 5,
+      "exampleIds": [
+        "1DpsWSHilX1VKiNvSpWDK9y5HxdCu4UqV",
+        "1mmmNqjJJM7zuiwzaC_IfUFNuFNFImMo7",
+        "10dy290mOlWl49Cl1cVNRGlrt0N-TG92g"
       ]
     },
     {
@@ -11289,18 +11135,30 @@
       ]
     },
     {
-      "termKey": "double_exposure",
-      "termZh": "雙重曝光",
-      "termEn": "Double Exposure",
-      "category": "光影氛圍",
-      "explanation": "原本是攝影技巧，將兩個影像重疊。在 AI 繪圖中，使用這個詞可以促使 AI 將「人物輪廓」與「風景」完美融合，非常適合用來表達人物的內心世界或複雜的記憶。",
+      "termKey": "hyper_realistic",
+      "termZh": "超逼真",
+      "termEn": "Hyper-realistic",
+      "category": "畫風媒材",
+      "explanation": "追求照片般的真實感。",
       "count": 5,
       "exampleIds": [
-        "1E_WHiAREZWGsOl1FiIyKq0uyyTCI36Ui",
-        "1qzZmtxsmncLv92FD7VBQFeISkyPsF5hq",
-        "1rLghUUYBAIo3AfN9ywlvVy5lN6IVzHJg",
-        "1IpCdgftZuR--t8QHQmlBCcqQPCc3Sx1Y",
-        "1CtTgOQ8p_Is-MZuu5d2hLOIIWS3ianhv"
+        "1-dYnsujaUiXxJ_nbbY59OCDn3CHyM_zB",
+        "1rYgPrUsluVn7ruBoZX9rKFwyvvpiVVI0",
+        "1-7mY_OA2nv1y-Q0MW9e_nHSUYr1k-wRW",
+        "1SLO4sYE5_hB19HsUHJ9XDfFgHfCMW2I_"
+      ]
+    },
+    {
+      "termKey": "hdr",
+      "termZh": "HDR (高動態範圍)",
+      "termEn": "",
+      "category": "光影氛圍",
+      "explanation": "攝影術語，用於讓畫面中最亮（天空）與最暗（建築陰影）的細節都能清晰保留，增加照片色彩的飽和度與立體感。",
+      "count": 4,
+      "exampleIds": [
+        "1D5nBd_fFTpY8TuzWMAoROd79UPut6hqc",
+        "1YgH0NMP2cGXvhFgThiSbxu134bTST2Ti",
+        "1z8sPfNS6Arr3KWgwPHDDeIEovwNhGncH"
       ]
     },
     {
@@ -11317,43 +11175,15 @@
       ]
     },
     {
-      "termKey": "palette_knife",
-      "termZh": "刮刀筆觸",
-      "termEn": "Palette Knife",
+      "termKey": "ink_wash",
+      "termZh": "墨水暈染",
+      "termEn": "Ink Wash",
       "category": "質感技法",
-      "explanation": "提示 AI 模擬畫家用金屬刮刀塗抹顏料的效果，能產生邊緣銳利、塊面分明的粗獷肌理。",
-      "count": 4,
-      "exampleIds": [
-        "1zCAO1OnZFqM5hxtTJtk2zsw0gzs0BnNN",
-        "19dQJV4oF1VOtUuvvjWRiCU3IO-ISqO_O",
-        "1Fk6a9wUl49YtQV3DuCU60VUFMiimWkoY"
-      ]
-    },
-    {
-      "termKey": "ink_splatter",
-      "termZh": "墨水飛濺",
-      "termEn": "Ink splatter / Ink splatters",
-      "category": "畫風媒材",
-      "explanation": "這是水彩或墨水畫中常見的一種技法（用筆刷敲擊灑出墨點）。在 AI 繪圖中，加入這個詞可以打破畫面的過度完美感，增加手繪的真實度、隨性與藝術張力。",
-      "count": 4,
-      "exampleIds": [
-        "1riwoa5_1ANbvdiYVWlUzBbXmU2hRtwS3",
-        "1obGb68FcREC5tfyOz22QPUoy4U_zSbl4",
-        "10dy290mOlWl49Cl1cVNRGlrt0N-TG92g"
-      ]
-    },
-    {
-      "termKey": "ink_splatters",
-      "termZh": "墨滴飛濺",
-      "termEn": "Ink Splatters",
-      "category": "畫風媒材",
-      "explanation": "用來生成畫面周圍那些看似隨機的顏料飛濺點。這能大幅增加畫面的動態張力，並強化手繪的真實粗糙感。",
+      "explanation": "模擬水墨畫中墨汁加水暈開的層次感與柔和邊緣。",
       "count": 4,
       "exampleIds": [
         "10vGdUdcWiF0-H80Fg275Sq-K0Ry0nsRS",
-        "1Fcxzr6zSCyj5YheXCjIujbabTpJ3-cCV",
-        "1obGb68FcREC5tfyOz22QPUoy4U_zSbl4",
-        "1Fk6a9wUl49YtQV3DuCU60VUFMiimWkoY"
+        "1wgUl1_60JVCvddPfSCM0evgwCGqBd4dZ"
       ]
     },
     {
@@ -11371,44 +11201,40 @@
       ]
     },
     {
-      "termKey": "景深效果",
-      "termZh": "景深效果",
-      "termEn": "",
+      "termKey": "miniature_diorama",
+      "termZh": "微縮立體模型",
+      "termEn": "Miniature Diorama / Diorama",
+      "category": "構圖鏡頭",
+      "explanation": "讓 AI 將大自然元素（溪流、瀑布、花叢）縮小濃縮在一個精緻的局部區塊內，產生像立體模型般可愛又細膩的觀賞感。",
+      "count": 4,
+      "exampleIds": [
+        "15bJfNpfsVdBYcpOgsnSKW2oDUI0oFD39",
+        "1m5pCIu3UhsA9g7ROUKdiDObJoH0Mkg1R"
+      ]
+    },
+    {
+      "termKey": "subsurface_scattering",
+      "termZh": "次表面散射",
+      "termEn": "Subsurface Scattering / Subsurface Scattering / SSS / Subsurface Scattering, SSS",
       "category": "光影氛圍",
-      "explanation": "讓主體（花朵）清晰，同時保持背景（牆面和影子）有自然的層次感。",
+      "explanation": "這是一個在 3D 渲染中非常重要的物理光學參數。當光線射入半透明材質（如人類皮膚、蠟燭、大理石或果凍）時，會在物體內部散射後再透射出來。加入這個詞，AI 就能完美模擬出圖片中那種光線穿透凝膠的通透感與邊緣泛光的絕佳效果。",
       "count": 4,
       "exampleIds": [
-        "1Gx1YCVG0sn5RiWqRDtItAFhHFOWqujvP",
-        "1nVb32t4XGmaAAYCfO0RVPan_djN9f_zX",
-        "1OzUpJWl7hoX1Kp7kDzE67K87E8o1b8mT",
-        "1zygHpfvmfdg6udSr4kBm0Sjv70FBX8ne"
+        "1V-qGytWBEsl4sKUXk60L6moma5JH9YFC",
+        "1uW-5Z5a6Rb9kSaVE8YTOsy8uOlxTXSTF",
+        "1XzZghZtNXLPnGqN0iRb34-W8kzeLFV9W"
       ]
     },
     {
-      "termKey": "splatter",
-      "termZh": "濺漬",
-      "termEn": "Splatter",
+      "termKey": "ultra_detailed",
+      "termZh": "超精細",
+      "termEn": "Ultra-detailed",
       "category": "畫風媒材",
-      "explanation": "這是生成畫面中那些大小不一的紅色與黑色斑點的關鍵詞，能大幅增加畫面的動態感與隨性不羈的藝術氣息。",
+      "explanation": "強制 AI 增加圖像中的小細節和紋理。",
       "count": 4,
       "exampleIds": [
-        "1DpsWSHilX1VKiNvSpWDK9y5HxdCu4UqV",
-        "1mmmNqjJJM7zuiwzaC_IfUFNuFNFImMo7",
-        "10dy290mOlWl49Cl1cVNRGlrt0N-TG92g"
-      ]
-    },
-    {
-      "termKey": "hyper_realistic",
-      "termZh": "超逼真",
-      "termEn": "Hyper-realistic",
-      "category": "畫風媒材",
-      "explanation": "追求照片般的真實感。",
-      "count": 4,
-      "exampleIds": [
-        "1-dYnsujaUiXxJ_nbbY59OCDn3CHyM_zB",
-        "1rYgPrUsluVn7ruBoZX9rKFwyvvpiVVI0",
-        "1-7mY_OA2nv1y-Q0MW9e_nHSUYr1k-wRW",
-        "1SLO4sYE5_hB19HsUHJ9XDfFgHfCMW2I_"
+        "1-fpVbZ8trTLIeoyP3bnLOHqpzJMKasAt",
+        "1Nq1yGmkKvGrao5-Ex4-Ujqi7bNTgvohP"
       ]
     },
     {
@@ -11426,16 +11252,15 @@
       ]
     },
     {
-      "termKey": "hdr",
-      "termZh": "HDR (高動態範圍)",
-      "termEn": "",
-      "category": "光影氛圍",
-      "explanation": "攝影術語，用於讓畫面中最亮（天空）與最暗（建築陰影）的細節都能清晰保留，增加照片色彩的飽和度與立體感。",
+      "termKey": "masterpiece",
+      "termZh": "8k 解析度 / 大師級傑作",
+      "termEn": "Masterpiece",
+      "category": "進階渲染",
+      "explanation": "這是強迫模型提升整體畫面精細度與品質的常規高權重修飾詞，確保髮絲與反光邊緣清晰銳利。",
       "count": 3,
       "exampleIds": [
-        "1D5nBd_fFTpY8TuzWMAoROd79UPut6hqc",
-        "1YgH0NMP2cGXvhFgThiSbxu134bTST2Ti",
-        "1z8sPfNS6Arr3KWgwPHDDeIEovwNhGncH"
+        "1UMFsLOwwpGuLUQGRmdFv3NxnmoaF9eCl",
+        "1FocknLbLKBdsCupjRlh9Lm_1KutJa_kz"
       ]
     },
     {
@@ -11465,6 +11290,15 @@
       ]
     },
     {
+      "termKey": "holographic",
+      "termZh": "全息質感",
+      "termEn": "Holographic",
+      "category": "光影氛圍",
+      "explanation": "賦予影像一種半透明、發光且帶有未來科技色彩的立體投影視覺效果。",
+      "count": 3,
+      "exampleIds": []
+    },
+    {
       "termKey": "cold_pressed_paper",
       "termZh": "冷壓水彩紙",
       "termEn": "Cold-Pressed Paper",
@@ -11491,6 +11325,26 @@
       ]
     },
     {
+      "termKey": "dynamic_pose",
+      "termZh": "動態姿勢",
+      "termEn": "Dynamic pose",
+      "category": "構圖鏡頭",
+      "explanation": "提示 AI 不要生成站樁圖，而是需要具備肌肉張力與運動感的構圖。",
+      "count": 3,
+      "exampleIds": []
+    },
+    {
+      "termKey": "motion_blur",
+      "termZh": "動態模糊",
+      "termEn": "Motion Blur",
+      "category": "光影氛圍",
+      "explanation": "攝影術語，用於模擬相機的追焦效果，讓背景與輪胎呈現流動感，是營造「極速行駛」錯覺的關鍵。",
+      "count": 3,
+      "exampleIds": [
+        "1FRwpNFJTw5sLVKAiCjuK2yB1bbWDezzm"
+      ]
+    },
+    {
       "termKey": "impasto_technique",
       "termZh": "厚塗油畫風格",
       "termEn": "Impasto technique",
@@ -11504,15 +11358,15 @@
       ]
     },
     {
-      "termKey": "ink_wash",
-      "termZh": "墨水暈染",
-      "termEn": "Ink Wash",
-      "category": "質感技法",
-      "explanation": "模擬水墨畫中墨汁加水暈開的層次感與柔和邊緣。",
+      "termKey": "color_splash",
+      "termZh": "局部抽色",
+      "termEn": "Color Splash",
+      "category": "色彩情緒",
+      "explanation": "一種視覺藝術技法，將整體畫面維持黑白或單色，僅保留單一主體的鮮豔色彩，藉此創造極致的視覺焦點與情緒反差。",
       "count": 3,
       "exampleIds": [
-        "10vGdUdcWiF0-H80Fg275Sq-K0Ry0nsRS",
-        "1wgUl1_60JVCvddPfSCM0evgwCGqBd4dZ"
+        "1cBVDVcBWg9GvOEVm_DWLZ6ot4vKTxlif",
+        "1JVqpzAUjEt1dfjcNXXuvD7O24iWtOxl0"
       ]
     },
     {
@@ -11529,15 +11383,15 @@
       ]
     },
     {
-      "termKey": "miniature_diorama",
-      "termZh": "微縮立體模型",
-      "termEn": "Miniature Diorama / Diorama",
+      "termKey": "depth_of_field",
+      "termZh": "景深",
+      "termEn": "Depth of Field",
       "category": "構圖鏡頭",
-      "explanation": "讓 AI 將大自然元素（溪流、瀑布、花叢）縮小濃縮在一個精緻的局部區塊內，產生像立體模型般可愛又細膩的觀賞感。",
+      "explanation": "指的是畫面中清晰成像的範圍。在右側的寫實照片中，景深很淺，使前景的手和背景模糊，焦點清晰落在人物臉上，增加了電影感。",
       "count": 3,
       "exampleIds": [
-        "15bJfNpfsVdBYcpOgsnSKW2oDUI0oFD39",
-        "1m5pCIu3UhsA9g7ROUKdiDObJoH0Mkg1R"
+        "1nVb32t4XGmaAAYCfO0RVPan_djN9f_zX",
+        "1RLnxiMWVYTssuRIaWP8BKRwv-UnXc_LK"
       ]
     },
     {
@@ -11551,19 +11405,6 @@
         "1eCSoiFFQZCyCXc8aBjc6oN5AOJQgUw0U",
         "1npfcF8jF46MsGd-XoBAd0vUDD6xkpqqZ",
         "1Mk9_gXxmgpnL38HvS7BMrzEeuRuj2FT5"
-      ]
-    },
-    {
-      "termKey": "subsurface_scattering",
-      "termZh": "次表面散射",
-      "termEn": "Subsurface Scattering / Subsurface Scattering / SSS / Subsurface Scattering, SSS",
-      "category": "光影氛圍",
-      "explanation": "這是一個在 3D 渲染中非常重要的物理光學參數。當光線射入半透明材質（如人類皮膚、蠟燭、大理石或果凍）時，會在物體內部散射後再透射出來。加入這個詞，AI 就能完美模擬出圖片中那種光線穿透凝膠的通透感與邊緣泛光的絕佳效果。",
-      "count": 3,
-      "exampleIds": [
-        "1V-qGytWBEsl4sKUXk60L6moma5JH9YFC",
-        "1uW-5Z5a6Rb9kSaVE8YTOsy8uOlxTXSTF",
-        "1XzZghZtNXLPnGqN0iRb34-W8kzeLFV9W"
       ]
     },
     {
@@ -11618,6 +11459,18 @@
       ]
     },
     {
+      "termKey": "glass_like_texture",
+      "termZh": "玻璃質感",
+      "termEn": "Glass-like texture",
+      "category": "光影氛圍",
+      "explanation": "強調衣服與髮飾的半透明、高反光以及邊緣折射的視覺效果，是營造這張圖「空靈感」的關鍵。",
+      "count": 3,
+      "exampleIds": [
+        "1xf3leO8Wp9rxfMGowrySfHOWficfZYvY",
+        "1tXQHY23Kk0YEPYMn8tZWRCzCaSYwEiEC"
+      ]
+    },
+    {
       "termKey": "negative_space_blank_leaving",
       "termZh": "留白美學",
       "termEn": "Negative Space / Blank-leaving",
@@ -11668,18 +11521,6 @@
       ]
     },
     {
-      "termKey": "ultra_detailed",
-      "termZh": "超精細",
-      "termEn": "Ultra-detailed",
-      "category": "畫風媒材",
-      "explanation": "強制 AI 增加圖像中的小細節和紋理。",
-      "count": 3,
-      "exampleIds": [
-        "1-fpVbZ8trTLIeoyP3bnLOHqpzJMKasAt",
-        "1Nq1yGmkKvGrao5-Ex4-Ujqi7bNTgvohP"
-      ]
-    },
-    {
       "termKey": "rim_lighting",
       "termZh": "輪廓光",
       "termEn": "Rim Lighting / Rim Lighting / Edge Glow",
@@ -11702,29 +11543,6 @@
         "1vHZTuPkZDqtpuS-zdz4-HuMM9mKrL8W3",
         "11Ytm2sI_ukAMnkWTcWoPIOCRqfFtnA97",
         "1z2jAuC_IZIDXDXI5RVKV8v-nWG5UuRSO"
-      ]
-    },
-    {
-      "termKey": "masterpiece",
-      "termZh": "8k 解析度 / 大師級傑作",
-      "termEn": "Masterpiece",
-      "category": "進階渲染",
-      "explanation": "這是強迫模型提升整體畫面精細度與品質的常規高權重修飾詞，確保髮絲與反光邊緣清晰銳利。",
-      "count": 2,
-      "exampleIds": [
-        "1UMFsLOwwpGuLUQGRmdFv3NxnmoaF9eCl",
-        "1FocknLbLKBdsCupjRlh9Lm_1KutJa_kz"
-      ]
-    },
-    {
-      "termKey": "chiaroscuro",
-      "termZh": "Chiaroscuro (明暗對照法)",
-      "termEn": "",
-      "category": "光影氛圍",
-      "explanation": "這是一個藝術術語，源自義大利語。在 AI 繪圖中，用來指示 AI 創造強烈的光影對比，讓亮部更亮、暗部更深，從而營造出戲劇性和立體感，非常適合這種神秘題材。",
-      "count": 2,
-      "exampleIds": [
-        "1m5jS5GLiJ629TGR9jH3tnKqPqfGgBvgm"
       ]
     },
     {
@@ -11785,15 +11603,6 @@
         "1npfcF8jF46MsGd-XoBAd0vUDD6xkpqqZ",
         "1Mk9_gXxmgpnL38HvS7BMrzEeuRuj2FT5"
       ]
-    },
-    {
-      "termKey": "holographic",
-      "termZh": "全息質感",
-      "termEn": "Holographic",
-      "category": "光影氛圍",
-      "explanation": "賦予影像一種半透明、發光且帶有未來科技色彩的立體投影視覺效果。",
-      "count": 2,
-      "exampleIds": []
     },
     {
       "termKey": "complementary_colors",
@@ -11865,15 +11674,6 @@
       ]
     },
     {
-      "termKey": "dynamic_pose",
-      "termZh": "動態姿勢",
-      "termEn": "Dynamic pose",
-      "category": "構圖鏡頭",
-      "explanation": "提示 AI 不要生成站樁圖，而是需要具備肌肉張力與運動感的構圖。",
-      "count": 2,
-      "exampleIds": []
-    },
-    {
       "termKey": "action_capture",
       "termZh": "動態捕捉",
       "termEn": "Action capture",
@@ -11886,14 +11686,25 @@
       ]
     },
     {
-      "termKey": "motion_blur",
-      "termZh": "動態模糊",
-      "termEn": "Motion Blur",
+      "termKey": "impressionist_style",
+      "termZh": "印象派風格",
+      "termEn": "Impressionist style",
       "category": "光影氛圍",
-      "explanation": "攝影術語，用於模擬相機的追焦效果，讓背景與輪胎呈現流動感，是營造「極速行駛」錯覺的關鍵。",
+      "explanation": "告訴 AI 不需要過度刻畫房屋磚瓦或樹葉的具體細節，而是透過色塊、光影和隨性的筆觸來傳達整體的視覺印象與氛圍。",
       "count": 2,
       "exampleIds": [
-        "1FRwpNFJTw5sLVKAiCjuK2yB1bbWDezzm"
+        "1AcMvac18zjS5swGGPUF9yRmUbfuvT_3B"
+      ]
+    },
+    {
+      "termKey": "studio_ghibli_style",
+      "termZh": "吉卜力工作室風格",
+      "termEn": "Studio Ghibli style",
+      "category": "畫風媒材",
+      "explanation": "這是一個在 AI 繪圖中非常強大的風格提示詞。當你需要生成「細節豐富的自然景觀」、「清新的色彩搭配」以及「帶有療癒感的日系動畫背景」時，這個詞能迅速定調畫面的基礎美學。",
+      "count": 2,
+      "exampleIds": [
+        "1NoP1_AO2iMBp1qt-xtquEbuKgv4z2ql9"
       ]
     },
     {
@@ -11944,18 +11755,6 @@
       ]
     },
     {
-      "termKey": "color_splash",
-      "termZh": "局部抽色",
-      "termEn": "Color Splash",
-      "category": "色彩情緒",
-      "explanation": "一種視覺藝術技法，將整體畫面維持黑白或單色，僅保留單一主體的鮮豔色彩，藉此創造極致的視覺焦點與情緒反差。",
-      "count": 2,
-      "exampleIds": [
-        "1cBVDVcBWg9GvOEVm_DWLZ6ot4vKTxlif",
-        "1JVqpzAUjEt1dfjcNXXuvD7O24iWtOxl0"
-      ]
-    },
-    {
       "termKey": "geometric_collage_montage",
       "termZh": "幾何拼貼",
       "termEn": "Geometric Collage / Montage",
@@ -11979,6 +11778,28 @@
       ]
     },
     {
+      "termKey": "abstract_watercolor_splatters",
+      "termZh": "抽象水彩潑墨",
+      "termEn": "Abstract watercolor splatters",
+      "category": "質感技法",
+      "explanation": "產生畫面周圍不規則的圓點與色彩飛濺痕跡。",
+      "count": 2,
+      "exampleIds": [
+        "1pziHVw8lrb0WTbkaLsWIK9ePgq56pJmN"
+      ]
+    },
+    {
+      "termKey": "digital_watercolor",
+      "termZh": "數位水彩畫",
+      "termEn": "Digital Watercolor",
+      "category": "質感技法",
+      "explanation": "指示 AI 模擬水彩顏料在紙上擴散、交融的質感，但保留電腦繪圖的銳利度與豐富層次。",
+      "count": 2,
+      "exampleIds": [
+        "1lyFYjdDjOzpXOLH8u6A41Kl6KksxT-WV"
+      ]
+    },
+    {
       "termKey": "dappled_sunlight",
       "termZh": "斑駁光影",
       "termEn": "Dappled sunlight",
@@ -11990,15 +11811,14 @@
       ]
     },
     {
-      "termKey": "depth_of_field",
-      "termZh": "景深",
-      "termEn": "Depth of Field",
+      "termKey": "art_nouveau",
+      "termZh": "新藝術風格",
+      "termEn": "Art Nouveau",
       "category": "構圖鏡頭",
-      "explanation": "指的是畫面中清晰成像的範圍。在右側的寫實照片中，景深很淺，使前景的手和背景模糊，焦點清晰落在人物臉上，增加了電影感。",
+      "explanation": "強調自然曲線、華麗植物蔓藤與優雅對稱的裝飾性線條，在此用於生成窗框與頂部布幔蝴蝶結的精美雕飾。",
       "count": 2,
       "exampleIds": [
-        "1nVb32t4XGmaAAYCfO0RVPan_djN9f_zX",
-        "1RLnxiMWVYTssuRIaWP8BKRwv-UnXc_LK"
+        "13AIDi7agi8nkZPv88TehGrKXYXnTAYTY"
       ]
     },
     {
@@ -12095,15 +11915,14 @@
       ]
     },
     {
-      "termKey": "glass_like_texture",
-      "termZh": "玻璃質感",
-      "termEn": "Glass-like texture",
-      "category": "光影氛圍",
-      "explanation": "強調衣服與髮飾的半透明、高反光以及邊緣折射的視覺效果，是營造這張圖「空靈感」的關鍵。",
+      "termKey": "biomechanical",
+      "termZh": "生物力學",
+      "termEn": "Biomechanical",
+      "category": "畫風媒材",
+      "explanation": "用於描述生物體形態與機械結構融合的設計風格。",
       "count": 2,
       "exampleIds": [
-        "1xf3leO8Wp9rxfMGowrySfHOWficfZYvY",
-        "1tXQHY23Kk0YEPYMn8tZWRCzCaSYwEiEC"
+        "1o4-pplE0MTwTBrkHoRjYJXfR-2JB0eSw"
       ]
     },
     {
@@ -12118,6 +11937,17 @@
       ]
     },
     {
+      "termKey": "ethereal",
+      "termZh": "空靈",
+      "termEn": "Ethereal",
+      "category": "畫風媒材",
+      "explanation": "用來營造一種不屬於塵世、輕盈且夢幻的感覺。",
+      "count": 2,
+      "exampleIds": [
+        "1FLIN04_uPSxHylU7Cnx7Uva5S735jkUy"
+      ]
+    },
+    {
       "termKey": "fine_black_ink_linework",
       "termZh": "細膩的黑色墨水線條勾勒",
       "termEn": "Fine black ink linework",
@@ -12127,6 +11957,17 @@
       "exampleIds": [
         "1npfcF8jF46MsGd-XoBAd0vUDD6xkpqqZ",
         "1Mk9_gXxmgpnL38HvS7BMrzEeuRuj2FT5"
+      ]
+    },
+    {
+      "termKey": "color_splashes",
+      "termZh": "色彩飛濺",
+      "termEn": "Color Splashes",
+      "category": "畫風媒材",
+      "explanation": "指的是像水彩或丙烯顏料在畫布上不規則飛濺的效果，常用來增加畫面的藝術感和活力。",
+      "count": 2,
+      "exampleIds": [
+        "1RLnxiMWVYTssuRIaWP8BKRwv-UnXc_LK"
       ]
     },
     {
@@ -12154,6 +11995,26 @@
       ]
     },
     {
+      "termKey": "worm_s_eye_view",
+      "termZh": "蟲眼視角",
+      "termEn": "Worm's-eye view",
+      "category": "光影氛圍",
+      "explanation": "攝影學術語，指攝影機放在極低的位置向上仰拍，能讓被攝物顯得無比巨大、高聳入雲。",
+      "count": 2,
+      "exampleIds": [
+        "1D5nBd_fFTpY8TuzWMAoROd79UPut6hqc"
+      ]
+    },
+    {
+      "termKey": "art_deco",
+      "termZh": "裝飾藝術風格",
+      "termEn": "Art Deco",
+      "category": "構圖鏡頭",
+      "explanation": "幫助 AI 生成圖片四周那些充滿幾何感、對稱且華麗的金屬線條邊框。",
+      "count": 2,
+      "exampleIds": []
+    },
+    {
       "termKey": "octane_render_unreal_engine_5",
       "termZh": "辛烷值渲染 / 虛幻引擎5",
       "termEn": "Octane Render / Unreal Engine 5 / Unreal Engine 5",
@@ -12161,6 +12022,28 @@
       "explanation": "3D 繪圖界常用的強大渲染器名詞。加入這些詞彙能逼迫 AI 提升畫面的物理真實度，特別是強化金屬反光與玻璃透射的質感。",
       "count": 2,
       "exampleIds": []
+    },
+    {
+      "termKey": "transparent_watercolor",
+      "termZh": "透明水彩技法",
+      "termEn": "Transparent Watercolor",
+      "category": "光影氛圍",
+      "explanation": "強調不加白粉、依靠水分稀釋顏料與紙張底色透出光芒的畫法，能讓湖水倒影與天空呈現清澈通透感。",
+      "count": 2,
+      "exampleIds": [
+        "1fXn3QZsyK1FYuV6CbvYFEth4InIG_bpo"
+      ]
+    },
+    {
+      "termKey": "continuous_line_drawing",
+      "termZh": "連續線條風格",
+      "termEn": "Continuous line drawing",
+      "category": "畫風媒材",
+      "explanation": "模擬一筆到底、線條互相交織纏繞的藝術手繪特徵。",
+      "count": 2,
+      "exampleIds": [
+        "1B3_msiNiycQHwxlN4YIbcgjpllK6GwD1"
+      ]
     },
     {
       "termKey": "pen_sketch_lines",
@@ -12172,6 +12055,17 @@
       "exampleIds": [
         "1UMFsLOwwpGuLUQGRmdFv3NxnmoaF9eCl",
         "1P7V7DXIdc_OME3V3H9Dd5Nr7iN9vzdSx"
+      ]
+    },
+    {
+      "termKey": "reflective_lake",
+      "termZh": "鏡面湖泊倒影",
+      "termEn": "Reflective Lake",
+      "category": "光影氛圍",
+      "explanation": "讓水面映出柔和的水平光影，增加畫面的寧靜感與空間深度。",
+      "count": 2,
+      "exampleIds": [
+        "1786EUSKWf5DaIJFqMOsPkd0aODkoqytL"
       ]
     },
     {
@@ -12196,6 +12090,28 @@
       "exampleIds": [
         "1-dYnsujaUiXxJ_nbbY59OCDn3CHyM_zB",
         "1-fpVbZ8trTLIeoyP3bnLOHqpzJMKasAt"
+      ]
+    },
+    {
+      "termKey": "mosaic",
+      "termZh": "馬賽克拼貼",
+      "termEn": "Mosaic",
+      "category": "光影氛圍",
+      "explanation": "將多色塊狀幾何拼接排列的裝飾風格，賦予斑紋如彩色玻璃般的斑斕光彩。",
+      "count": 2,
+      "exampleIds": [
+        "1LMZQTwoT-J3Q3Z5aQSbPWyRWW4Fcgvg3"
+      ]
+    },
+    {
+      "termKey": "loose_brushstrokes",
+      "termZh": "鬆散寫意",
+      "termEn": "Loose brushstrokes",
+      "category": "畫風媒材",
+      "explanation": "提示 AI 弱化衣物與背景的邊緣輪廓，模仿真實畫家快速、隨性的下筆方式。",
+      "count": 2,
+      "exampleIds": [
+        "1n-bUH-frDW8kgzeRrRP4SPYUaPO-W7k5"
       ]
     },
     {
@@ -12296,6 +12212,17 @@
       ]
     },
     {
+      "termKey": "chiaroscuro",
+      "termZh": "Chiaroscuro (明暗對照法)",
+      "termEn": "",
+      "category": "光影氛圍",
+      "explanation": "這是一個藝術術語，源自義大利語。在 AI 繪圖中，用來指示 AI 創造強烈的光影對比，讓亮部更亮、暗部更深，從而營造出戲劇性和立體感，非常適合這種神秘題材。",
+      "count": 1,
+      "exampleIds": [
+        "1m5jS5GLiJ629TGR9jH3tnKqPqfGgBvgm"
+      ]
+    },
+    {
       "termKey": "inkwashsumie",
       "termZh": "Ink Wash / Sumi-e (水墨 / 浮世繪)",
       "termEn": "",
@@ -12370,39 +12297,6 @@
       "count": 1,
       "exampleIds": [
         "1m5jS5GLiJ629TGR9jH3tnKqPqfGgBvgm"
-      ]
-    },
-    {
-      "termKey": "the_stroll",
-      "termZh": "Seconds 0-4",
-      "termEn": "The Stroll",
-      "category": "構圖鏡頭",
-      "explanation": "The scene begins from the low-angle perspective of image_0.png. The massive, geometrically-structured white lion and its armored elf rider (the subject from image_0.png) walk gracefully and forward. Their movements are like precision-engineered automatons, with light catching and glinting off the various blue, orange, and light blue colored panels. The elf, holding the same posture and wearing the plant-weave clothing, sways gently with the lion's gait, looking forward impassively.",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
-      ]
-    },
-    {
-      "termKey": "the_roar",
-      "termZh": "Seconds 4-7",
-      "termEn": "The Roar",
-      "category": "構圖鏡頭",
-      "explanation": "The lion abruptly stops. Its massive head throws back in a powerful upward arc. Jaws widen to a maximum, and a resonant, deep, geometric-textured roar issues forth (visualized as radiating geometric sound waves of lines and polygons). The entire geometric structure of the lion’s body and mane stretches dynamically during the roar. The elf is visibly startled on the lion’s back, her head turning slightly upward to look at the lion's roaring mouth.",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
-      ]
-    },
-    {
-      "termKey": "the_smile",
-      "termZh": "Seconds 7-10",
-      "termEn": "The Smile",
-      "category": "構圖鏡頭",
-      "explanation": "The lion's head slowly returns to its forward-facing position. The elf’s head turns, and she looks directly into the camera (foreground). Her expression transitions smoothly from shock to a sweet, slightly apologetic, and bashful smile (the requested \"sweet but slightly embarrassed\" expression). The geometric structure of both figures is preserved throughout, with subtle breathing and blinking.",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
       ]
     },
     {
@@ -12494,28 +12388,6 @@
       ]
     },
     {
-      "termKey": "下一步",
-      "termZh": "下一步",
-      "termEn": "",
-      "category": "光影氛圍",
-      "explanation": "您想試試看調整這個指令嗎？例如將「紅色飛濺」改為「金色光芒」，或者將人物換成「賽博龐克武士」？我可以為您修改指令。",
-      "count": 1,
-      "exampleIds": [
-        "1hMOM8LGZOS0AbQaAuZiDKYIkV56QijhD"
-      ]
-    },
-    {
-      "termKey": "仰天動作",
-      "termZh": "仰天動作",
-      "termEn": "",
-      "category": "構圖鏡頭",
-      "explanation": "強調“猛地仰天”（upward arc）和“口部大大張開”（jaws widen）。",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
-      ]
-    },
-    {
       "termKey": "aged_parchment_texture",
       "termZh": "仿古羊皮紙紋理",
       "termEn": "Aged Parchment Texture",
@@ -12582,17 +12454,6 @@
       ]
     },
     {
-      "termKey": "保持一致性",
-      "termZh": "保持一致性",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "必須明確指出要“精心保持”或“繼承” image_0.png 的“獨特幾何線條藝術、網格和彩繪色塊插畫風格”。這包括獅子的毛髮線條、身體的幾何切面以及色塊的顏色。",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
-      ]
-    },
-    {
       "termKey": "傑作8k解析度",
       "termZh": "傑作 (Masterpiece) / 8k解析度",
       "termEn": "",
@@ -12648,17 +12509,6 @@
       ]
     },
     {
-      "termKey": "具體的時間安排",
-      "termZh": "具體的時間安排",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "AI 了解每秒發生什麼。",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
-      ]
-    },
-    {
       "termKey": "冷暖對比色調",
       "termZh": "冷暖對比色調",
       "termEn": "",
@@ -12678,17 +12528,6 @@
       "count": 1,
       "exampleIds": [
         "1aH-kFGsfAQOKd7LlXvKPnKUGlYvfYV_r"
-      ]
-    },
-    {
-      "termKey": "初始狀態",
-      "termZh": "初始狀態",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "從圖像的特定角度開始。",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
       ]
     },
     {
@@ -12733,28 +12572,6 @@
       "count": 1,
       "exampleIds": [
         "1UxEtSRI6DQpuETWdTahe6tVOuaVgApFT"
-      ]
-    },
-    {
-      "termKey": "動作",
-      "termZh": "動作",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "讓獅子優雅地往前走。精靈隨著步伐輕微擺動，保持優雅。",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
-      ]
-    },
-    {
-      "termKey": "動作細節",
-      "termZh": "動作細節",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "詳細描述了獅子的網格拉伸、幾何聲波和精靈的具體表情轉變（甜美但不好意思）。",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
       ]
     },
     {
@@ -12844,17 +12661,6 @@
       ]
     },
     {
-      "termKey": "impressionist_style",
-      "termZh": "印象派風格",
-      "termEn": "Impressionist style",
-      "category": "光影氛圍",
-      "explanation": "告訴 AI 不需要過度刻畫房屋磚瓦或樹葉的具體細節，而是透過色塊、光影和隨性的筆觸來傳達整體的視覺印象與氛圍。",
-      "count": 1,
-      "exampleIds": [
-        "1AcMvac18zjS5swGGPUF9yRmUbfuvT_3B"
-      ]
-    },
-    {
       "termKey": "impasto_palette_knife",
       "termZh": "厚塗畫刀技法",
       "termEn": "Impasto Palette Knife",
@@ -12895,17 +12701,6 @@
       "explanation": "這個詞彙能引導 AI 在構圖上更加宏大，並自動增添一些非日常、童話或奇幻的視覺元素，非常適合這類脫離現實色彩的風景圖。",
       "count": 1,
       "exampleIds": []
-    },
-    {
-      "termKey": "studio_ghibli_style",
-      "termZh": "吉卜力工作室風格",
-      "termEn": "Studio Ghibli style",
-      "category": "畫風媒材",
-      "explanation": "這是一個在 AI 繪圖中非常強大的風格提示詞。當你需要生成「細節豐富的自然景觀」、「清新的色彩搭配」以及「帶有療癒感的日系動畫背景」時，這個詞能迅速定調畫面的基礎美學。",
-      "count": 1,
-      "exampleIds": [
-        "1NoP1_AO2iMBp1qt-xtquEbuKgv4z2ql9"
-      ]
     },
     {
       "termKey": "ghibli_concept_art",
@@ -12971,17 +12766,6 @@
       "count": 1,
       "exampleIds": [
         "13AIDi7agi8nkZPv88TehGrKXYXnTAYTY"
-      ]
-    },
-    {
-      "termKey": "回復",
-      "termZh": "回復",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "獅子的頭緩慢回到原位。",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
       ]
     },
     {
@@ -13230,17 +13014,6 @@
       ]
     },
     {
-      "termKey": "對應你的圖片",
-      "termZh": "對應你的圖片",
-      "termEn": "",
-      "category": "光影氛圍",
-      "explanation": "你上傳的那匹馬，它的表面不像真的馬毛，而更像是一種光滑的金屬或上了漆的工藝品，這就是典型的 C4D 材質感。",
-      "count": 1,
-      "exampleIds": [
-        "1m-VRfcXBJfwSvQ5GZoEdX2NrcY0Gq4w_"
-      ]
-    },
-    {
       "termKey": "high_contrast_complementary_colors",
       "termZh": "對比色撞色",
       "termEn": "High-Contrast Complementary Colors",
@@ -13282,17 +13055,6 @@
       "count": 1,
       "exampleIds": [
         "1WBvsTtao82HABjJFyTs4Epor46xbNrx6"
-      ]
-    },
-    {
-      "termKey": "常見材質",
-      "termZh": "常見材質",
-      "termEn": "",
-      "category": "光影氛圍",
-      "explanation": "光滑的塑料 (Plastic)、磨砂陶瓷 (Matte Ceramic)、高反光金屬 (Glossy Metal)、甚至是半透明的果凍感。",
-      "count": 1,
-      "exampleIds": [
-        "1m-VRfcXBJfwSvQ5GZoEdX2NrcY0Gq4w_"
       ]
     },
     {
@@ -13444,17 +13206,6 @@
       ]
     },
     {
-      "termKey": "abstract_watercolor_splatters",
-      "termZh": "抽象水彩潑墨",
-      "termEn": "Abstract watercolor splatters",
-      "category": "質感技法",
-      "explanation": "產生畫面周圍不規則的圓點與色彩飛濺痕跡。",
-      "count": 1,
-      "exampleIds": [
-        "1pziHVw8lrb0WTbkaLsWIK9ePgq56pJmN"
-      ]
-    },
-    {
       "termKey": "抽象表現主義水彩",
       "termZh": "抽象表現主義水彩",
       "termEn": "",
@@ -13462,17 +13213,6 @@
       "explanation": "強調顏料自然暈染、滴流與不受寫實邊界限制的奔放筆觸。",
       "count": 1,
       "exampleIds": []
-    },
-    {
-      "termKey": "指畫面中的元素超越現實邏輯例如",
-      "termZh": "指畫面中的元素超越現實邏輯（例如",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "堅硬的地面融化成液體）。這是告訴 AI：「不要受物理法則限制，創造夢境般的視覺。」",
-      "count": 1,
-      "exampleIds": [
-        "1EiZKBK0Gk8gYN_v4uXxNO6ML3AHSse39"
-      ]
     },
     {
       "termKey": "torn_curling_edge",
@@ -13519,17 +13259,6 @@
       ]
     },
     {
-      "termKey": "digital_watercolor",
-      "termZh": "數位水彩畫",
-      "termEn": "Digital Watercolor",
-      "category": "質感技法",
-      "explanation": "指示 AI 模擬水彩顏料在紙上擴散、交融的質感，但保留電腦繪圖的銳利度與豐富層次。",
-      "count": 1,
-      "exampleIds": [
-        "1lyFYjdDjOzpXOLH8u6A41Kl6KksxT-WV"
-      ]
-    },
-    {
       "termKey": "neo_chinese_concept_art",
       "termZh": "新中式概念藝術",
       "termEn": "Neo-Chinese Concept Art",
@@ -13549,17 +13278,6 @@
       "count": 1,
       "exampleIds": [
         "1h-62mVVMPxsXF4Ci5C6xpWOIFjkc2Mbk"
-      ]
-    },
-    {
-      "termKey": "art_nouveau",
-      "termZh": "新藝術風格",
-      "termEn": "Art Nouveau",
-      "category": "構圖鏡頭",
-      "explanation": "強調自然曲線、華麗植物蔓藤與優雅對稱的裝飾性線條，在此用於生成窗框與頂部布幔蝴蝶結的精美雕飾。",
-      "count": 1,
-      "exampleIds": [
-        "13AIDi7agi8nkZPv88TehGrKXYXnTAYTY"
       ]
     },
     {
@@ -14124,17 +13842,6 @@
       "exampleIds": []
     },
     {
-      "termKey": "biomechanical",
-      "termZh": "生物力學",
-      "termEn": "Biomechanical",
-      "category": "畫風媒材",
-      "explanation": "用於描述生物體形態與機械結構融合的設計風格。",
-      "count": 1,
-      "exampleIds": [
-        "1o4-pplE0MTwTBrkHoRjYJXfR-2JB0eSw"
-      ]
-    },
-    {
       "termKey": "negative_space_highlights",
       "termZh": "留白高光",
       "termEn": "Negative space highlights",
@@ -14195,28 +13902,6 @@
       ]
     },
     {
-      "termKey": "ethereal",
-      "termZh": "空靈",
-      "termEn": "Ethereal",
-      "category": "畫風媒材",
-      "explanation": "用來營造一種不屬於塵世、輕盈且夢幻的感覺。",
-      "count": 1,
-      "exampleIds": [
-        "1FLIN04_uPSxHylU7Cnx7Uva5S735jkUy"
-      ]
-    },
-    {
-      "termKey": "突發事件",
-      "termZh": "突發事件",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "獅子突然停下。",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
-      ]
-    },
-    {
       "termKey": "窗櫺",
       "termZh": "窗櫺",
       "termEn": "",
@@ -14250,28 +13935,6 @@
       ]
     },
     {
-      "termKey": "精靈動作",
-      "termZh": "精靈動作",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "精靈轉頭看向鏡頭。",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
-      ]
-    },
-    {
-      "termKey": "精靈反應",
-      "termZh": "精靈反應",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "精靈頭部轉向天空，一臉驚訝。",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
-      ]
-    },
-    {
       "termKey": "negative_space_paper_white",
       "termZh": "紙白留白",
       "termEn": "Negative Space / Paper White",
@@ -14301,17 +13964,6 @@
       "explanation": "具絲綢滑順光澤感與極細吊帶的服裝設計，強化材質對光線的細膩反光表現。",
       "count": 1,
       "exampleIds": []
-    },
-    {
-      "termKey": "結果",
-      "termZh": "結果",
-      "termEn": "",
-      "category": "進階渲染",
-      "explanation": "加入這些詞彙會「強迫」AI 去計算畫面中的光線變化。即便是平面的水彩畫，那些淡色的圓形漿果也會看起來更有透光感，深色背景與明亮主體的對比會更強烈，讓畫面充滿空靈的發光感（就像原圖中那些白色圓圈透出的光澤）。",
-      "count": 1,
-      "exampleIds": [
-        "1DpsWSHilX1VKiNvSpWDK9y5HxdCu4UqV"
-      ]
     },
     {
       "termKey": "絲毛技法",
@@ -14389,17 +14041,6 @@
       ]
     },
     {
-      "termKey": "color_splashes",
-      "termZh": "色彩飛濺",
-      "termEn": "Color Splashes",
-      "category": "畫風媒材",
-      "explanation": "指的是像水彩或丙烯顏料在畫布上不規則飛濺的效果，常用來增加畫面的藝術感和活力。",
-      "count": 1,
-      "exampleIds": [
-        "1RLnxiMWVYTssuRIaWP8BKRwv-UnXc_LK"
-      ]
-    },
-    {
       "termKey": "falling_petal_particles",
       "termZh": "落花動態粒子",
       "termEn": "Falling Petal Particles",
@@ -14453,17 +14094,6 @@
       "exampleIds": []
     },
     {
-      "termKey": "worm_s_eye_view",
-      "termZh": "蟲眼視角",
-      "termEn": "Worm's-eye view",
-      "category": "光影氛圍",
-      "explanation": "攝影學術語，指攝影機放在極低的位置向上仰拍，能讓被攝物顯得無比巨大、高聳入雲。",
-      "count": 1,
-      "exampleIds": [
-        "1D5nBd_fFTpY8TuzWMAoROd79UPut6hqc"
-      ]
-    },
-    {
       "termKey": "action_painting",
       "termZh": "行動繪畫",
       "termEn": "Action Painting",
@@ -14475,17 +14105,6 @@
       ]
     },
     {
-      "termKey": "表情變化",
-      "termZh": "表情變化",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "這是關鍵。描述她的表情從“驚訝”變為“甜美、略帶歉意和不好意思”的微笑。她的眼神直接與鏡頭接觸。",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
-      ]
-    },
-    {
       "termKey": "expressionist_sketch",
       "termZh": "表現主義素描",
       "termEn": "Expressionist sketch",
@@ -14494,37 +14113,6 @@
       "count": 1,
       "exampleIds": [
         "1B3_msiNiycQHwxlN4YIbcgjpllK6GwD1"
-      ]
-    },
-    {
-      "termKey": "art_deco",
-      "termZh": "裝飾藝術風格",
-      "termEn": "Art Deco",
-      "category": "構圖鏡頭",
-      "explanation": "幫助 AI 生成圖片四周那些充滿幾何感、對稱且華麗的金屬線條邊框。",
-      "count": 1,
-      "exampleIds": []
-    },
-    {
-      "termKey": "視覺吼叫",
-      "termZh": "視覺吼叫",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "讓吼叫有視覺效果，例如由幾何形狀（線條、多邊形）組成的聲波。",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
-      ]
-    },
-    {
-      "termKey": "視覺感受",
-      "termZh": "視覺感受",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "柔和、溫暖、靜謐、安撫人心。",
-      "count": 1,
-      "exampleIds": [
-        "1UVniXZDhg1s8ojS6e-_lwqNWoJiRQunW"
       ]
     },
     {
@@ -14601,17 +14189,6 @@
       "exampleIds": []
     },
     {
-      "termKey": "transparent_watercolor",
-      "termZh": "透明水彩技法",
-      "termEn": "Transparent Watercolor",
-      "category": "光影氛圍",
-      "explanation": "強調不加白粉、依靠水分稀釋顏料與紙張底色透出光芒的畫法，能讓湖水倒影與天空呈現清澈通透感。",
-      "count": 1,
-      "exampleIds": [
-        "1fXn3QZsyK1FYuV6CbvYFEth4InIG_bpo"
-      ]
-    },
-    {
       "termKey": "transparent_layering_glazing",
       "termZh": "透明疊色",
       "termEn": "Transparent layering/Glazing",
@@ -14643,17 +14220,6 @@
       "exampleIds": []
     },
     {
-      "termKey": "continuous_line_drawing",
-      "termZh": "連續線條風格",
-      "termEn": "Continuous line drawing",
-      "category": "畫風媒材",
-      "explanation": "模擬一筆到底、線條互相交織纏繞的藝術手繪特徵。",
-      "count": 1,
-      "exampleIds": [
-        "1B3_msiNiycQHwxlN4YIbcgjpllK6GwD1"
-      ]
-    },
-    {
       "termKey": "water_stain_edges",
       "termZh": "邊緣水漬效果",
       "termEn": "Water stain edges",
@@ -14662,17 +14228,6 @@
       "count": 1,
       "exampleIds": [
         "1Oy_p-1zHY8Amy1ngkty34RHqGs5onAdx"
-      ]
-    },
-    {
-      "termKey": "配色組合",
-      "termZh": "配色組合",
-      "termEn": "",
-      "category": "構圖鏡頭",
-      "explanation": "珍珠白 (Pearl White) + 微量彩虹漸層 (Subtle Rainbow Gradient) + 銀色 (Silver)",
-      "count": 1,
-      "exampleIds": [
-        "1UVniXZDhg1s8ojS6e-_lwqNWoJiRQunW"
       ]
     },
     {
@@ -14756,17 +14311,6 @@
       "exampleIds": []
     },
     {
-      "termKey": "reflective_lake",
-      "termZh": "鏡面湖泊倒影",
-      "termEn": "Reflective Lake",
-      "category": "光影氛圍",
-      "explanation": "讓水面映出柔和的水平光影，增加畫面的寧靜感與空間深度。",
-      "count": 1,
-      "exampleIds": [
-        "1786EUSKWf5DaIJFqMOsPkd0aODkoqytL"
-      ]
-    },
-    {
       "termKey": "cascading_racemes",
       "termZh": "長串垂落花序",
       "termEn": "Cascading Racemes",
@@ -14774,39 +14318,6 @@
       "explanation": "植物學上的總狀花序特徵，能明確指示 AI 繪製出由上而下、由大到小逐漸收尾的流線型花穗，避免花朵被畫成零散球狀。",
       "count": 1,
       "exampleIds": []
-    },
-    {
-      "termKey": "階段1",
-      "termZh": "階段 1",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "漫步 (0-4 秒)",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
-      ]
-    },
-    {
-      "termKey": "階段2",
-      "termZh": "階段 2",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "吼叫 (4-7 秒)",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
-      ]
-    },
-    {
-      "termKey": "階段3",
-      "termZh": "階段 3",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "微笑 (7-10 秒)",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
-      ]
     },
     {
       "termKey": "double_image_illusion",
@@ -14886,28 +14397,6 @@
       ]
     },
     {
-      "termKey": "音效",
-      "termZh": "音效",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "深沉、共鳴、有點電子質感的長吼。",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
-      ]
-    },
-    {
-      "termKey": "音效結合",
-      "termZh": "音效結合",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "視覺和音效相互配合，增強沉浸感。",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
-      ]
-    },
-    {
       "termKey": "paint_dripping_effect",
       "termZh": "顏料滴痕",
       "termEn": "Paint Dripping Effect",
@@ -14930,17 +14419,6 @@
       ]
     },
     {
-      "termKey": "風格保持",
-      "termZh": "風格保持",
-      "termEn": "",
-      "category": "畫風媒材",
-      "explanation": "重複強調獨特的藝術風格，防止 AI 生成普通的擬真圖像。",
-      "count": 1,
-      "exampleIds": [
-        "1A_4tr89SnCcDe2y8fCrG2AUXgkc6VMCj"
-      ]
-    },
-    {
       "termKey": "飛白高光細節",
       "termZh": "飛白/高光細節",
       "termEn": "",
@@ -14949,17 +14427,6 @@
       "count": 1,
       "exampleIds": [
         "16Xe-1GCvpTJrHrRg564wdQy4iScIKGR6"
-      ]
-    },
-    {
-      "termKey": "mosaic",
-      "termZh": "馬賽克拼貼",
-      "termEn": "Mosaic",
-      "category": "光影氛圍",
-      "explanation": "將多色塊狀幾何拼接排列的裝飾風格，賦予斑紋如彩色玻璃般的斑斕光彩。",
-      "count": 1,
-      "exampleIds": [
-        "1LMZQTwoT-J3Q3Z5aQSbPWyRWW4Fcgvg3"
       ]
     },
     {
@@ -15018,17 +14485,6 @@
       ]
     },
     {
-      "termKey": "loose_brushstrokes",
-      "termZh": "鬆散寫意",
-      "termEn": "Loose brushstrokes",
-      "category": "畫風媒材",
-      "explanation": "提示 AI 弱化衣物與背景的邊緣輪廓，模仿真實畫家快速、隨性的下筆方式。",
-      "count": 1,
-      "exampleIds": [
-        "1n-bUH-frDW8kgzeRrRP4SPYUaPO-W7k5"
-      ]
-    },
-    {
       "termKey": "magical_realism",
       "termZh": "魔幻寫實主義",
       "termEn": "Magical Realism",
@@ -15079,17 +14535,6 @@
       "count": 1,
       "exampleIds": [
         "1uQbGoS3M_2TikXvwtwnTe3_-9UqDQY4J"
-      ]
-    },
-    {
-      "termKey": "特殊修飾詞解析",
-      "termZh": "📜 特殊修飾詞解析",
-      "termEn": "",
-      "category": "質感技法",
-      "explanation": "粗糙的冷壓水彩紙紋理 (Rough Cold-Pressed Watercolor Paper Texture)",
-      "count": 1,
-      "exampleIds": [
-        "12ZEsRMWYGtb34SlUNbJHC1YFoSmJ0ZD5"
       ]
     }
   ]

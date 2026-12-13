@@ -3,6 +3,7 @@ import {
   fetchLivePublicDb,
   loadInitialDb,
   loadUserState,
+  pruneStaleWrongBook,
   resetLearningProgress,
   saveUserState
 } from './data-store.js';
@@ -232,12 +233,18 @@ async function syncFromLiveGas(manual = false) {
   try {
     const prevStamp = db?.generatedAt || '';
     const prevCount = db?.works?.length || 0;
+    const prevGlossaryCount = db?.glossary?.length || 0;
     const liveDb = await fetchLivePublicDb();
     db = liveDb;
+    const pruned = pruneStaleWrongBook(state, db);
     updateHeaderBadges();
-    const changed = liveDb.generatedAt !== prevStamp || liveDb.works.length !== prevCount;
+    const changed =
+      liveDb.generatedAt !== prevStamp ||
+      liveDb.works.length !== prevCount ||
+      liveDb.glossary.length !== prevGlossaryCount ||
+      pruned;
     if (changed) {
-      quizCtrl?.render();
+      quizCtrl?.refreshAfterDbSync();
       workshopCtrl?.render();
       glossaryCtrl?.render();
       if (activeTab === 'stats') statsCtrl?.render();
@@ -348,6 +355,7 @@ async function init() {
   // Load initial snapshot/cache immediately
   const initial = await loadInitialDb();
   db = initial.db;
+  pruneStaleWrongBook(state, db);
   updateHeaderBadges();
 
   // Initialize controllers

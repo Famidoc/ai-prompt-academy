@@ -1,7 +1,54 @@
 import { PUBLIC_GAS_URL } from './config.js';
 
-const DB_CACHE_KEY = 'cpa_public_db_v2';
+const DB_CACHE_KEY = 'cpa_public_db_v3';
 const STATE_KEY = 'cpa_state_v1';
+
+const GLOSSARY_STOPWORDS = new Set([
+  '背景', '細節', '特徵', '主體', '風格', '光影', '色彩', '構圖', '解析', '關鍵詞',
+  '特殊參數建議', '長寬比', '權重', '解析度', '對比', '質感', '氛圍', '建議',
+  '環境與載體', '風格與技法', '光影與色彩', '關於主體', '關於風格', '關於光影',
+  '結果', '效果', '作用', '原理', '說明', '重點', '備註', '備注', '範例', '提示',
+  '原因', '注意', '小結', '總結', '應用', '優點', '缺點', '功能', '目的', '意義',
+  '下一步', '動作', '動作細節', '仰天動作', '回復', '突發事件', '初始狀態',
+  '具體的時間安排', '保持一致性', '對應你的圖片', '常見材質', '表情變化',
+  '視覺感受', '視覺吼叫', '配色組合', '風格保持', '精靈動作', '精靈反應',
+  '音效', '音效結合', '特殊修飾詞解析', '修飾詞解析'
+]);
+
+/**
+ * Filter out non-term narrative labels, video script timestamps, or AI-chat boilerplate.
+ */
+export function isValidGlossaryTerm(item) {
+  if (!item || typeof item !== 'object') return false;
+  const z = String(item.termZh || '').replace(/\s+/g, ' ').trim();
+  const e = String(item.termEn || '').replace(/\s+/g, ' ').trim();
+  const x = String(item.explanation || '').replace(/\s+/g, ' ').trim();
+  if (/^(?:[\u2600-\u27BF]|[\uD83C-\uDBFF][\uDC00-\uDFFF])/.test(z)) return false;
+  const zNoBullet = z.replace(/^[•\-\*·▪▫●\s]+/, '').trim();
+  const zClean = zNoBullet.replace(/[\(（].*?[\)）]/g, '').replace(/\s+/g, '').trim();
+  if (!zNoBullet && !e) return false;
+  if (GLOSSARY_STOPWORDS.has(zClean)) return false;
+  if (/^[\d\s:\-\.]+$/.test(zClean || e)) return false;
+  if (/[（(][^）)]*$/.test(z)) return false;
+  if (/^(?:階段|步驟|鏡頭|場景|秒數)\s*\d+/i.test(zNoBullet)) return false;
+  if (/^Seconds?\s*\d+/i.test(zNoBullet) || /^Seconds?\s*\d+/i.test(e)) return false;
+  if (/(?:您想試試看|你上傳的那|image_0\.png)/i.test(x)) return false;
+  if (x.length < 6) return false;
+  return true;
+}
+
+export function pruneStaleWrongBook(state, db) {
+  if (!state?.wrongBook?.terms || !db?.termByKey) return false;
+  let changed = false;
+  for (const key of Object.keys(state.wrongBook.terms)) {
+    if (!db.termByKey.has(key)) {
+      delete state.wrongBook.terms[key];
+      changed = true;
+    }
+  }
+  if (changed) saveUserState(state);
+  return changed;
+}
 
 function createDefaultState() {
   return {
@@ -137,15 +184,24 @@ export function clearWrongTerm(state, termKey) {
 }
 
 function normalizeDb(raw) {
-  const works = Array.isArray(raw?.works) ? raw.works : [];
-  const glossary = Array.isArray(raw?.glossary) ? raw.glossary : [];
+  const rawWorks = Array.isArray(raw?.works) ? raw.works : [];
+  const works = rawWorks.map((w) => {
+    if (!w || !Array.isArray(w.workTerms)) return w;
+    return {
+      ...w,
+      workTerms: w.workTerms.filter(isValidGlossaryTerm)
+    };
+  });
+  const glossary = (Array.isArray(raw?.glossary) ? raw.glossary : []).filter(
+    (g) => g && g.termKey && isValidGlossaryTerm(g)
+  );
   const workById = new Map();
   for (const w of works) {
     if (w && w.id) workById.set(w.id, w);
   }
   const termByKey = new Map();
   for (const g of glossary) {
-    if (g && g.termKey) termByKey.set(g.termKey, g);
+    termByKey.set(g.termKey, g);
   }
 
   // Build block index with representative artworks
@@ -170,14 +226,18 @@ function normalizeDb(raw) {
     }
   }
 
+  const stats = raw?.stats
+    ? { ...raw.stats, totalPublicWorks: works.length, totalGlossaryTerms: glossary.length }
+    : {
+        totalPublicWorks: works.length,
+        totalGlossaryTerms: glossary.length,
+        modelWinRates: { overall: { total: 0, gemini: 0, chatgpt: 0, both: 0 }, byStyle: {} }
+      };
+
   return {
     schemaVersion: raw?.schemaVersion || 1,
     generatedAt: raw?.generatedAt || '',
-    stats: raw?.stats || {
-      totalPublicWorks: works.length,
-      totalGlossaryTerms: glossary.length,
-      modelWinRates: { overall: { total: 0, gemini: 0, chatgpt: 0, both: 0 }, byStyle: {} }
-    },
+    stats,
     works,
     glossary,
     workById,
@@ -201,6 +261,7 @@ function readCachedDb() {
 function writeCachedDb(rawPayload) {
   try {
     localStorage.removeItem('cpa_public_db_v1');
+    localStorage.removeItem('cpa_public_db_v2');
     localStorage.setItem(DB_CACHE_KEY, JSON.stringify(rawPayload));
   } catch {
     // Ignore storage quota issues

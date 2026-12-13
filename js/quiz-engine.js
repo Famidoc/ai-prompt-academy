@@ -161,6 +161,42 @@ function buildA1Question(db, difficulty, rng = Math.random, preferredLabels = nu
   };
 }
 
+const GENERIC_SIMILARITY_TOKENS = new Set([
+  '風格', '效果', '質感', '技法', '畫風',
+  'style', 'effect', 'texture', 'art', 'rendering'
+]);
+
+export function extractTermTokens(term) {
+  const tokens = new Set();
+  for (const raw of [term?.termZh, term?.termEn]) {
+    const clean = String(raw || '').trim();
+    if (!clean) continue;
+    for (const part of clean.split(/[/／,，、()（）+＋|]+/)) {
+      const norm = part.toLowerCase().replace(/[\s\-_]+/g, '').trim();
+      if (norm.length >= 2 && !GENERIC_SIMILARITY_TOKENS.has(norm)) {
+        tokens.add(norm);
+      }
+    }
+  }
+  return [...tokens];
+}
+
+export function areTermsTooSimilar(a, b) {
+  if (!a || !b) return false;
+  if (a.termKey && b.termKey && a.termKey === b.termKey) return true;
+  const tokA = extractTermTokens(a);
+  const tokB = extractTermTokens(b);
+  for (const ta of tokA) {
+    for (const tb of tokB) {
+      if (ta === tb) return true;
+      if (Math.min(ta.length, tb.length) >= 3 && (ta.includes(tb) || tb.includes(ta))) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 function buildA2Question(db, answerMode, rng = Math.random, preferredTermKeys = null) {
   let pool = db.glossary.filter((g) => String(g.explanation || '').trim().length >= 15);
   if (preferredTermKeys && preferredTermKeys.length > 0) {
@@ -170,12 +206,34 @@ function buildA2Question(db, answerMode, rng = Math.random, preferredTermKeys = 
   }
   const target = pool[Math.floor(rng() * pool.length)];
 
-  const sameCat = pool.filter((g) => g.termKey !== target.termKey && g.category === target.category);
-  const diffCat = pool.filter((g) => g.termKey !== target.termKey && g.category !== target.category);
-  const distractors = [
-    ...shuffleWithRng(sameCat, rng).slice(0, 3),
-    ...shuffleWithRng(diffCat, rng)
-  ].slice(0, 3);
+  const sameCat = shuffleWithRng(
+    pool.filter((g) => g.termKey !== target.termKey && g.category === target.category),
+    rng
+  );
+  const diffCat = shuffleWithRng(
+    pool.filter((g) => g.termKey !== target.termKey && g.category !== target.category),
+    rng
+  );
+
+  const picked = [target];
+  const distractors = [];
+  for (const cand of [...sameCat, ...diffCat]) {
+    if (distractors.length >= 3) break;
+    if (!picked.some((p) => areTermsTooSimilar(p, cand))) {
+      picked.push(cand);
+      distractors.push(cand);
+    }
+  }
+  if (distractors.length < 3) {
+    const pickedKeys = new Set(picked.map((p) => p.termKey));
+    for (const cand of [...sameCat, ...diffCat]) {
+      if (distractors.length >= 3) break;
+      if (!pickedKeys.has(cand.termKey)) {
+        pickedKeys.add(cand.termKey);
+        distractors.push(cand);
+      }
+    }
+  }
 
   const options = shuffleWithRng([target, ...distractors], rng);
   const maskedExplanation = maskExplanation(target.explanation, target.termZh, target.termEn);
@@ -323,8 +381,8 @@ export class QuizArenaController {
     } else if (this.mode === 'a3') {
       this.currentQuestion = buildA3Question(db);
     } else if (this.mode === 'wrongbook') {
-      const wrongBlockLabels = Object.keys(state.wrongBook.blocks || {});
-      const wrongTermKeys = Object.keys(state.wrongBook.terms || {});
+      const wrongBlockLabels = Object.keys(state.wrongBook.blocks || {}).filter((lbl) => db.blockCatalog.has(lbl));
+      const wrongTermKeys = Object.keys(state.wrongBook.terms || {}).filter((k) => db.termByKey.has(k));
       if (wrongBlockLabels.length === 0 && wrongTermKeys.length === 0) {
         this.currentQuestion = null;
       } else if (wrongTermKeys.length > 0 && (wrongBlockLabels.length === 0 || Math.random() < 0.5)) {
@@ -486,8 +544,8 @@ export class QuizArenaController {
     const db = this.getDb();
     const state = this.getState();
     const wrongCount =
-      Object.keys(state.wrongBook.blocks || {}).length +
-      Object.keys(state.wrongBook.terms || {}).length;
+      Object.keys(state.wrongBook.blocks || {}).filter((lbl) => db.blockCatalog.has(lbl)).length +
+      Object.keys(state.wrongBook.terms || {}).filter((k) => db.termByKey.has(k)).length;
     const prog = this.ensureDailyProgress();
 
     const modeTabs = [
@@ -539,6 +597,15 @@ export class QuizArenaController {
     `;
 
     this.bindEvents(db);
+  }
+
+  refreshAfterDbSync() {
+    this.dailyQuestions = null;
+    if (!this.submittedResult) {
+      this.nextQuestion();
+    } else {
+      this.render();
+    }
   }
 
   renderSubControls() {
@@ -731,7 +798,7 @@ export class QuizArenaController {
               return `
                 <button type="button" class="${cls}" data-a2-opt="${escapeHtml(opt.termKey)}" ${res ? 'disabled' : ''}>
                   <span class="term-zh">${escapeHtml(opt.termZh || opt.termEn)}</span>
-                  <span class="term-en">${escapeHtml(opt.termEn)}</span>
+                  ${opt.termEn ? `<span class="term-en">${escapeHtml(opt.termEn)}</span>` : ''}
                   <span class="term-cat">${escapeHtml(opt.category)}</span>
                 </button>
               `;
@@ -759,7 +826,7 @@ export class QuizArenaController {
         <div class="lesson-score-banner ${res.isCorrect ? 'is-perfect' : 'is-warn'}">
           <div>
             <strong>${res.isCorrect ? '🎯 答對了！' : '📖 正確答案揭曉'}</strong>
-            <span>${escapeHtml(t.termZh)}（${escapeHtml(t.termEn)}） · ${res.score} 分</span>
+            <span>${escapeHtml(t.termZh || t.termEn)}${t.termEn && t.termZh ? `（${escapeHtml(t.termEn)}）` : ''} · ${res.score} 分</span>
           </div>
           <div class="btn-row-inline">
             <button type="button" class="btn btn-chip" data-add-term="${escapeHtml(t.termKey)}">➕ 加入工坊</button>

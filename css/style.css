@@ -1090,6 +1090,31 @@ a:hover {
   gap: 0.5rem;
 }
 
+.btn-chip.is-ai-ready {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--text);
+}
+
+.idea-source-bar {
+  margin-top: 0.55rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.idea-source-bar code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+  background: var(--bg-soft, rgba(127, 127, 127, 0.1));
+}
+
 .group-tabs {
   display: flex;
   flex-wrap: wrap;

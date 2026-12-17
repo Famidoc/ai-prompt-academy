@@ -4,6 +4,8 @@ import {
   BLOCK_GROUPS,
   BLOCK_PHRASES,
   getThumbUrl,
+  IDEA_MOODS,
+  IDEA_THEMES,
   RANDOM_IDEAS
 } from './config.js';
 import { saveUserState } from './data-store.js';
@@ -29,6 +31,8 @@ export class PromptWorkshopController {
     this.remixSourceWork = null;
     this.aiRefineLoading = false;
     this.aiRefineResult = '';
+    this.randomIdeaLoading = false;
+    this.recentRandomIdeas = [];
     this.outputMode = 'direct'; // 'direct' | 'pack'
   }
 
@@ -280,6 +284,116 @@ export class PromptWorkshopController {
     }
   }
 
+  pickLocalRandomIdea() {
+    const current = this.subjectText.trim();
+    const recentSet = new Set(this.recentRandomIdeas.slice(-6));
+    let pool = RANDOM_IDEAS.filter((idea) => idea !== current && !recentSet.has(idea));
+    if (pool.length === 0) {
+      pool = RANDOM_IDEAS.filter((idea) => idea !== current);
+    }
+    if (pool.length === 0) {
+      pool = RANDOM_IDEAS;
+    }
+    const picked = pool[Math.floor(Math.random() * pool.length)];
+    this.recentRandomIdeas.push(picked);
+    if (this.recentRandomIdeas.length > 10) {
+      this.recentRandomIdeas = this.recentRandomIdeas.slice(-10);
+    }
+    return picked;
+  }
+
+  buildRandomIdeaPrompt() {
+    const theme = IDEA_THEMES[Math.floor(Math.random() * IDEA_THEMES.length)];
+    const mood = IDEA_MOODS[Math.floor(Math.random() * IDEA_MOODS.length)];
+    const chosenBlocks = [...this.selectedBlocks.values()]
+      .filter((b) => b.category !== 'aspectRatio')
+      .map((b) => b.label)
+      .slice(0, 5);
+    const recentAvoid = this.recentRandomIdeas.slice(-6);
+
+    return [
+      '你是一位富有想像力與電影鏡頭感的視覺創作顧問。請為 AI 繪圖發想一個令人驚喜的畫面主體靈感。',
+      '',
+      `【本次隨機探索題材】${theme}`,
+      `【期望氛圍調性】${mood}`,
+      chosenBlocks.length ? `【創作者已預選的畫面元素參考】${chosenBlocks.join('、')}` : '',
+      recentAvoid.length ? `【請避免重複類似主角或題材】\n- ${recentAvoid.join('\n- ')}` : '',
+      '',
+      '輸出規則（務必嚴格遵守）：',
+      '1. 以繁體中文輸出「唯一一句」25～55 字的畫面描述，包含具體主體、動態或奇特細節、場景與光影／情緒線索。',
+      '2. 不要寫出任何畫風或渲染術語名稱（例如水彩、油畫、3D、攝影、寫實、賽博龐克等），因為畫風會由使用者在下一步挑選積木決定。',
+      '3. 不要加引號、標題、編號、項目符號或任何前言與解釋，直接輸出那一句話即可。'
+    ]
+      .filter(Boolean)
+      .join('\n');
+  }
+
+  async generateRandomIdea() {
+    if (this.randomIdeaLoading) return;
+    const state = this.getState();
+    const apiKey = String(state.geminiApiKey || '').trim();
+
+    if (!apiKey) {
+      this.subjectText = this.pickLocalRandomIdea();
+      this.render();
+      showToast('🎲 已抽出內建靈感（在 ⚙️ 設定個人 Gemini API Key 即可解鎖 AI 無限發想）');
+      return;
+    }
+
+    const model = String(state.geminiModel || 'gemini-2.5-flash').trim() || 'gemini-2.5-flash';
+    this.randomIdeaLoading = true;
+    this.render();
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+
+    try {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: this.buildRandomIdeaPrompt() }] }],
+          generationConfig: {
+            temperature: 1.25,
+            topP: 0.95
+          }
+        })
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        throw new Error(json?.error?.message || `HTTP ${res.status}`);
+      }
+      const rawText = json?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join(' ') || '';
+      const cleaned = rawText
+        .replace(/[\r\n]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .replace(/^(?:\d+[\.、\)]\s*|[•\-\*]\s*|靈感[：:]\s*|主體[：:]\s*)+/u, '')
+        .replace(/^[「『"']+|[」』"']+$/g, '')
+        .trim();
+
+      if (!cleaned) {
+        throw new Error('模型未回傳有效靈感文字');
+      }
+
+      this.subjectText = cleaned;
+      this.recentRandomIdeas.push(cleaned);
+      if (this.recentRandomIdeas.length > 10) {
+        this.recentRandomIdeas = this.recentRandomIdeas.slice(-10);
+      }
+      showToast('✨ Gemini 已為你發想全新靈感！');
+    } catch (err) {
+      const msg = err?.name === 'AbortError' ? '連線逾時' : err?.message || '未知錯誤';
+      this.subjectText = this.pickLocalRandomIdea();
+      showToast(`⚠️ Gemini 發想失敗（${msg}），已改用內建靈感庫`);
+    } finally {
+      clearTimeout(timer);
+      this.randomIdeaLoading = false;
+      this.render();
+    }
+  }
+
   saveCurrentPrompt() {
     const state = this.getState();
     const promptText = this.buildDirectPrompt();
@@ -451,7 +565,13 @@ export class PromptWorkshopController {
                 <h3>創作發想與以圖偷師</h3>
               </div>
               <div class="btn-row-inline">
-                <button type="button" class="btn btn-chip" id="randomIdeaBtn">🎲 隨機靈感</button>
+                <button
+                  type="button"
+                  class="btn btn-chip ${hasApiKey ? 'is-ai-ready' : ''}"
+                  id="randomIdeaBtn"
+                  title="${hasApiKey ? '由 Gemini API 即時發想全新靈感' : '從內建 12 則靈感隨機挑選（設定 API Key 可升級 AI 發想）'}"
+                  ${this.randomIdeaLoading ? 'disabled' : ''}
+                >${this.randomIdeaLoading ? '⏳ AI 發想中...' : hasApiKey ? '✨ AI 隨機靈感' : '🎲 隨機靈感'}</button>
                 <button type="button" class="btn btn-primary btn-sm" id="openRemixBtn">🖼️ 以圖偷師 Remix</button>
               </div>
             </div>
@@ -464,6 +584,13 @@ export class PromptWorkshopController {
               <span>想畫什麼？（主體、動作、場景或情緒）</span>
               <textarea id="workshopSubjectInput" rows="3" placeholder="例如：雨夜裡在京都木造老屋簷下看書的橘貓，窗內透出暖黃燈光...">${escapeHtml(this.subjectText)}</textarea>
             </label>
+            <div class="idea-source-bar">
+              ${
+                hasApiKey
+                  ? `<span>✨ 已啟用 Gemini AI 隨機發想（<code>${escapeHtml(state.geminiModel || 'gemini-2.5-flash')}</code>）</span><button type="button" class="btn-link" id="wsStep1SettingsBtn">更換模型 / Key</button>`
+                  : `<span>🎲 目前從內建 12 則靈感隨機挑選；設定個人 Gemini API Key 可解鎖 <strong>AI 無限隨機發想</strong></span><button type="button" class="btn-link" id="wsStep1SettingsBtn">設定 API Key ⚙️</button>`
+              }
+            </div>
           </section>
 
           <!-- Step 2: Visual Block Selector -->
@@ -674,10 +801,12 @@ export class PromptWorkshopController {
 
     const randomBtn = this.rootEl.querySelector('#randomIdeaBtn');
     if (randomBtn) {
-      randomBtn.addEventListener('click', () => {
-        this.subjectText = RANDOM_IDEAS[Math.floor(Math.random() * RANDOM_IDEAS.length)];
-        this.render();
-      });
+      randomBtn.addEventListener('click', () => this.generateRandomIdea());
+    }
+
+    const step1SettingsBtn = this.rootEl.querySelector('#wsStep1SettingsBtn');
+    if (step1SettingsBtn) {
+      step1SettingsBtn.addEventListener('click', () => this.onOpenSettings());
     }
 
     const remixBtn = this.rootEl.querySelector('#openRemixBtn');

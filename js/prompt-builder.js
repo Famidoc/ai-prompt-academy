@@ -34,6 +34,7 @@ export class PromptWorkshopController {
     this.aiRefineResult = '';
     this.randomIdeaLoading = false;
     this.recentRandomIdeas = [];
+    this.lastIdeaNotice = null;
     this.outputMode = 'direct'; // 'direct' | 'pack'
   }
 
@@ -249,6 +250,56 @@ export class PromptWorkshopController {
     `;
   }
 
+  extractGeminiText(json, joiner = '\n') {
+    const parts = json?.candidates?.[0]?.content?.parts;
+    if (!Array.isArray(parts)) return '';
+    const nonThought = parts
+      .filter((p) => p && !p.thought && typeof p.text === 'string')
+      .map((p) => p.text);
+    if (nonThought.length > 0) return nonThought.join(joiner).trim();
+    return parts
+      .filter((p) => p && typeof p.text === 'string')
+      .map((p) => p.text)
+      .join(joiner)
+      .trim();
+  }
+
+  buildIdeaGenerationConfig(model) {
+    if (/^gemini-(?:[3-9]|\d{2,})/i.test(String(model || '').trim())) {
+      return {
+        thinkingConfig: { thinkingLevel: 'LOW' }
+      };
+    }
+    return {
+      temperature: 1.2,
+      topP: 0.95
+    };
+  }
+
+  async postGeminiGenerate(endpoint, text, generationConfig, signal) {
+    const send = async (cfg) => {
+      const payload = { contents: [{ parts: [{ text }] }] };
+      if (cfg) payload.generationConfig = cfg;
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal,
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json().catch(() => ({}));
+      return { res, json };
+    };
+
+    let { res, json } = await send(generationConfig);
+    if (res.status === 400 && generationConfig) {
+      ({ res, json } = await send(null));
+    }
+    if (!res.ok) {
+      throw new Error(json?.error?.message || `HTTP ${res.status}`);
+    }
+    return json;
+  }
+
   async runInAppGeminiRefine() {
     const state = this.getState();
     const apiKey = String(state.geminiApiKey || '').trim();
@@ -263,18 +314,8 @@ export class PromptWorkshopController {
 
     try {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: this.buildAiRefinePack() }] }]
-        })
-      });
-      const json = await res.json();
-      if (!res.ok) {
-        throw new Error(json?.error?.message || `HTTP ${res.status}`);
-      }
-      const text = json?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('\n') || '';
+      const json = await this.postGeminiGenerate(endpoint, this.buildAiRefinePack(), null);
+      const text = this.extractGeminiText(json, '\n');
       if (!text) throw new Error('模型未回傳文字內容');
       this.aiRefineResult = text;
     } catch (err) {
@@ -306,6 +347,18 @@ export class PromptWorkshopController {
   buildRandomIdeaPrompt() {
     const theme = IDEA_THEMES[Math.floor(Math.random() * IDEA_THEMES.length)];
     const mood = IDEA_MOODS[Math.floor(Math.random() * IDEA_MOODS.length)];
+    const angles = [
+      '黎明薄霧',
+      '午後暴雨',
+      '午夜微光',
+      '微距視角',
+      '高空俯瞰',
+      '窗框窺視',
+      '水面倒影',
+      '逆光剪影'
+    ];
+    const angle = angles[Math.floor(Math.random() * angles.length)];
+    const seed = Math.floor(1000 + Math.random() * 9000);
     const chosenBlocks = [...this.selectedBlocks.values()]
       .filter((b) => b.category !== 'aspectRatio')
       .map((b) => b.label)
@@ -315,8 +368,10 @@ export class PromptWorkshopController {
     return [
       '你是一位富有想像力與電影鏡頭感的視覺創作顧問。請為 AI 繪圖發想一個令人驚喜的畫面主體靈感。',
       '',
+      `【創意種子 #${seed}】`,
       `【本次隨機探索題材】${theme}`,
       `【期望氛圍調性】${mood}`,
+      `【光線／鏡頭切點】${angle}`,
       chosenBlocks.length ? `【創作者已預選的畫面元素參考】${chosenBlocks.join('、')}` : '',
       recentAvoid.length ? `【請避免重複類似主角或題材】\n- ${recentAvoid.join('\n- ')}` : '',
       '',
@@ -336,6 +391,7 @@ export class PromptWorkshopController {
 
     if (!apiKey) {
       this.subjectText = this.pickLocalRandomIdea();
+      this.lastIdeaNotice = { type: 'local', text: '🎲 本次從內建 12 則精選靈感抽出' };
       this.render();
       showToast('🎲 已抽出內建靈感（在 ⚙️ 設定個人 Gemini API Key 即可解鎖 AI 無限發想）');
       return;
@@ -346,27 +402,17 @@ export class PromptWorkshopController {
     this.render();
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 15000);
+    const timer = setTimeout(() => controller.abort(), 30000);
 
     try {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: controller.signal,
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: this.buildRandomIdeaPrompt() }] }],
-          generationConfig: {
-            temperature: 1.25,
-            topP: 0.95
-          }
-        })
-      });
-      const json = await res.json();
-      if (!res.ok) {
-        throw new Error(json?.error?.message || `HTTP ${res.status}`);
-      }
-      const rawText = json?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join(' ') || '';
+      const json = await this.postGeminiGenerate(
+        endpoint,
+        this.buildRandomIdeaPrompt(),
+        this.buildIdeaGenerationConfig(model),
+        controller.signal
+      );
+      const rawText = this.extractGeminiText(json, ' ');
       const cleaned = rawText
         .replace(/[\r\n]+/g, ' ')
         .replace(/\s+/g, ' ')
@@ -383,10 +429,12 @@ export class PromptWorkshopController {
       if (this.recentRandomIdeas.length > 10) {
         this.recentRandomIdeas = this.recentRandomIdeas.slice(-10);
       }
-      showToast('✨ Gemini 已為你發想全新靈感！');
+      this.lastIdeaNotice = { type: 'ai', text: `✨ 剛才由 ${model} 即時發想（全新 AI 靈感）` };
+      showToast(`✨ ${model} 已為你發想全新靈感！`);
     } catch (err) {
       const msg = err?.name === 'AbortError' ? '連線逾時' : err?.message || '未知錯誤';
       this.subjectText = this.pickLocalRandomIdea();
+      this.lastIdeaNotice = { type: 'error', text: `⚠️ ${model} 呼叫失敗（${msg}），本次改用內建靈感庫` };
       showToast(`⚠️ Gemini 發想失敗（${msg}），已改用內建靈感庫`);
     } finally {
       clearTimeout(timer);
@@ -592,6 +640,11 @@ export class PromptWorkshopController {
                   : `<span>🎲 目前從內建 12 則靈感隨機挑選；設定個人 Gemini API Key 可解鎖 <strong>AI 無限隨機發想</strong></span><button type="button" class="btn-link" id="wsStep1SettingsBtn">設定 API Key ⚙️</button>`
               }
             </div>
+            ${
+              this.lastIdeaNotice
+                ? `<div class="idea-feedback-line is-${this.lastIdeaNotice.type}">${escapeHtml(this.lastIdeaNotice.text)}</div>`
+                : ''
+            }
           </section>
 
           <!-- Step 2: Visual Block Selector -->

@@ -1117,6 +1117,28 @@ a:hover {
   background: var(--bg-soft, rgba(127, 127, 127, 0.1));
 }
 
+.idea-feedback-line {
+  margin-top: 0.45rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  background: var(--bg-soft);
+  color: var(--text-muted);
+}
+
+.idea-feedback-line.is-ai {
+  color: var(--success);
+}
+
+.idea-feedback-line.is-error {
+  color: var(--accent);
+}
+
+.idea-feedback-line.is-local {
+  color: var(--text-muted);
+}
+
 .group-tabs {
   display: flex;
   flex-wrap: wrap;

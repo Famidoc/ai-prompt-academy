@@ -3,6 +3,7 @@ import {
   attachImgFallback,
   BLOCK_GROUPS,
   BLOCK_PHRASES,
+  DEFAULT_GEMINI_MODEL,
   getThumbUrl,
   IDEA_MOODS,
   IDEA_THEMES,
@@ -255,7 +256,7 @@ export class PromptWorkshopController {
       this.onOpenSettings();
       return;
     }
-    const model = String(state.geminiModel || 'gemini-2.5-flash').trim() || 'gemini-2.5-flash';
+    const model = String(state.geminiModel || DEFAULT_GEMINI_MODEL).trim() || DEFAULT_GEMINI_MODEL;
     this.aiRefineLoading = true;
     this.aiRefineResult = '';
     this.render();
@@ -340,7 +341,7 @@ export class PromptWorkshopController {
       return;
     }
 
-    const model = String(state.geminiModel || 'gemini-2.5-flash').trim() || 'gemini-2.5-flash';
+    const model = String(state.geminiModel || DEFAULT_GEMINI_MODEL).trim() || DEFAULT_GEMINI_MODEL;
     this.randomIdeaLoading = true;
     this.render();
 
@@ -587,7 +588,7 @@ export class PromptWorkshopController {
             <div class="idea-source-bar">
               ${
                 hasApiKey
-                  ? `<span>✨ 已啟用 Gemini AI 隨機發想（<code>${escapeHtml(state.geminiModel || 'gemini-2.5-flash')}</code>）</span><button type="button" class="btn-link" id="wsStep1SettingsBtn">更換模型 / Key</button>`
+                  ? `<span>✨ 已啟用 Gemini AI 隨機發想（<code>${escapeHtml(state.geminiModel || DEFAULT_GEMINI_MODEL)}</code>）</span><button type="button" class="btn-link" id="wsStep1SettingsBtn">更換模型 / Key</button>`
                   : `<span>🎲 目前從內建 12 則靈感隨機挑選；設定個人 Gemini API Key 可解鎖 <strong>AI 無限隨機發想</strong></span><button type="button" class="btn-link" id="wsStep1SettingsBtn">設定 API Key ⚙️</button>`
               }
             </div>

@@ -150,6 +150,66 @@ export const RANKS = [
   { minAnswered: 90, title: '雲巔宗師', badge: '👑', desc: '洞悉筆法、光影、留白與模型習性，揮灑之間皆成佳作！' }
 ];
 
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.8-flash';
+
+export const RECOMMENDED_GEMINI_MODELS = [
+  { id: 'gemini-3.8-flash', label: 'gemini-3.8-flash（🌟 推薦預設：快、創意與平衡度最佳）' },
+  { id: 'gemini-3.5-flash-lite', label: 'gemini-3.5-flash-lite（⚡ 最省額度：超快、適合高頻隨機發想）' },
+  { id: 'gemini-4-hydrogen', label: 'gemini-4-hydrogen（🚀 Gemini 4 日常高速主力）' },
+  { id: 'gemini-4-neon', label: 'gemini-4-neon（🎨 高階文采：大師級擴寫，適合付費／抵用金 Key）' },
+  { id: 'gemini-3.5-flash', label: 'gemini-3.5-flash（⚖️ 穩定高速多模態）' },
+  { id: 'gemini-2.5-flash', label: 'gemini-2.5-flash（舊版相容，官方已轉導至 3.5-flash-lite）' }
+];
+
+const RECOMMENDED_MODEL_MAP = new Map(RECOMMENDED_GEMINI_MODELS.map((m, idx) => [m.id, { ...m, order: idx }]));
+
+function parseModelVersionScore(id) {
+  const m = String(id).match(/^gemini-(\d+(?:\.\d+)?)/i);
+  return m ? Number.parseFloat(m[1]) || 0 : 0;
+}
+
+export function parseAvailableGeminiModels(rawModels) {
+  if (!Array.isArray(rawModels)) return [];
+  const seen = new Set();
+  const parsed = [];
+
+  for (const m of rawModels) {
+    if (!m || typeof m !== 'object') continue;
+    const methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
+    if (!methods.includes('generateContent')) continue;
+
+    const id = String(m.name || '').replace(/^models\//, '').trim();
+    if (!id.toLowerCase().startsWith('gemini-')) continue;
+    if (/embedding|aqa|imagen|veo|tts|native-audio|audio|live|robotics|image-generation|computer-use/i.test(id)) {
+      continue;
+    }
+    if (seen.has(id)) continue;
+    seen.add(id);
+
+    const rec = RECOMMENDED_MODEL_MAP.get(id);
+    const displayName = String(m.displayName || '').trim();
+    const label = rec
+      ? rec.label
+      : `${id}${displayName && displayName.toLowerCase() !== id.toLowerCase() ? ` — ${displayName}` : ''}`;
+
+    parsed.push({
+      id,
+      displayName,
+      label,
+      recOrder: rec ? rec.order : Number.POSITIVE_INFINITY,
+      versionScore: parseModelVersionScore(id)
+    });
+  }
+
+  parsed.sort((a, b) => {
+    if (a.recOrder !== b.recOrder) return a.recOrder - b.recOrder;
+    if (a.versionScore !== b.versionScore) return b.versionScore - a.versionScore;
+    return a.id.localeCompare(b.id);
+  });
+
+  return parsed.map(({ id, displayName, label }) => ({ id, displayName, label }));
+}
+
 export function getThumbUrl(islandId, sz = 640) {
   if (!islandId) return '';
   return `https://drive.google.com/thumbnail?id=${encodeURIComponent(islandId)}&sz=w${sz}`;

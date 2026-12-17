@@ -1,4 +1,12 @@
-import { ACADEMY_URL, attachImgFallback, getThumbUrl, ISLAND_URL } from './config.js';
+import {
+  ACADEMY_URL,
+  attachImgFallback,
+  DEFAULT_GEMINI_MODEL,
+  getThumbUrl,
+  ISLAND_URL,
+  parseAvailableGeminiModels,
+  RECOMMENDED_GEMINI_MODELS
+} from './config.js';
 import {
   fetchLivePublicDb,
   loadInitialDb,
@@ -22,6 +30,9 @@ let quizCtrl = null;
 let workshopCtrl = null;
 let glossaryCtrl = null;
 let statsCtrl = null;
+let detectedGeminiModels = null;
+
+const CUSTOM_MODEL_VALUE = '__custom__';
 
 function applyTheme(theme) {
   const isDark = theme === 'obsidian';
@@ -187,15 +198,143 @@ function updateHeaderBadges() {
   }
 }
 
+function setDetectModelsStatus(message, tone = '') {
+  const statusEl = document.getElementById('detectModelsStatus');
+  if (!statusEl) return;
+  statusEl.textContent = message || '';
+  statusEl.classList.remove('is-ok', 'is-err');
+  if (tone === 'ok') statusEl.classList.add('is-ok');
+  else if (tone === 'err') statusEl.classList.add('is-err');
+}
+
+function populateGeminiModelSelect(currentModel) {
+  const selectEl = document.getElementById('settingsGeminiModelSelect');
+  const customInput = document.getElementById('settingsGeminiModelCustom');
+  if (!selectEl) return;
+
+  const targetModel = String(currentModel || DEFAULT_GEMINI_MODEL).trim() || DEFAULT_GEMINI_MODEL;
+  selectEl.innerHTML = '';
+
+  const appendGroup = (label, items) => {
+    if (!items || items.length === 0) return;
+    const grp = document.createElement('optgroup');
+    grp.label = label;
+    for (const item of items) {
+      const opt = document.createElement('option');
+      opt.value = item.id;
+      opt.textContent = item.label;
+      grp.appendChild(opt);
+    }
+    selectEl.appendChild(grp);
+  };
+
+  if (detectedGeminiModels && detectedGeminiModels.length > 0) {
+    appendGroup(`✅ 此 API Key 可用模型（共 ${detectedGeminiModels.length} 個）`, detectedGeminiModels);
+    const detectedIds = new Set(detectedGeminiModels.map((m) => m.id));
+    const extraRecs = RECOMMENDED_GEMINI_MODELS.filter((m) => !detectedIds.has(m.id));
+    if (extraRecs.length > 0) {
+      appendGroup('📝 其他推薦參考', extraRecs);
+    }
+  } else {
+    appendGroup('🌟 推薦模型', RECOMMENDED_GEMINI_MODELS);
+  }
+
+  const customOpt = document.createElement('option');
+  customOpt.value = CUSTOM_MODEL_VALUE;
+  customOpt.textContent = '✏️ 自訂輸入模型名稱...';
+  selectEl.appendChild(customOpt);
+
+  const hasExactOption = [...selectEl.options].some((o) => o.value === targetModel);
+  if (hasExactOption) {
+    selectEl.value = targetModel;
+    if (customInput) {
+      customInput.hidden = true;
+      customInput.value = '';
+    }
+  } else {
+    selectEl.value = CUSTOM_MODEL_VALUE;
+    if (customInput) {
+      customInput.hidden = false;
+      customInput.value = targetModel;
+    }
+  }
+}
+
+async function detectAvailableGeminiModels() {
+  const keyInput = document.getElementById('settingsGeminiKey');
+  const selectEl = document.getElementById('settingsGeminiModelSelect');
+  const customInput = document.getElementById('settingsGeminiModelCustom');
+  const detectBtn = document.getElementById('detectGeminiModelsBtn');
+  const apiKey = String(keyInput?.value || '').trim();
+
+  if (!apiKey) {
+    setDetectModelsStatus('⚠️ 請先在上方填入您的 Gemini API Key，再點擊偵測。', 'err');
+    keyInput?.focus();
+    return;
+  }
+
+  const currentModel =
+    selectEl?.value === CUSTOM_MODEL_VALUE
+      ? String(customInput?.value || '').trim() || DEFAULT_GEMINI_MODEL
+      : String(selectEl?.value || state.geminiModel || DEFAULT_GEMINI_MODEL).trim();
+
+  if (detectBtn) {
+    detectBtn.disabled = true;
+    detectBtn.textContent = '⏳ 偵測中...';
+  }
+  setDetectModelsStatus('正在連線 Gemini API 查詢此 Key 支援的模型清單...');
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+
+  try {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(endpoint, { signal: controller.signal });
+    const json = await res.json();
+    if (!res.ok) {
+      throw new Error(json?.error?.message || `HTTP ${res.status}`);
+    }
+    const list = parseAvailableGeminiModels(json?.models);
+    if (list.length === 0) {
+      throw new Error('找不到支援文字生成的 Gemini 模型');
+    }
+
+    detectedGeminiModels = list;
+    const isCurrentAvailable = list.some((m) => m.id === currentModel);
+    const nextModel = isCurrentAvailable ? currentModel : list[0].id;
+    populateGeminiModelSelect(nextModel);
+
+    if (isCurrentAvailable) {
+      setDetectModelsStatus(`✅ 偵測完成！找到 ${list.length} 個可用模型，目前選用的 ${nextModel} 確認可用。`, 'ok');
+    } else {
+      setDetectModelsStatus(
+        `✅ 偵測完成！找到 ${list.length} 個可用模型（原 ${currentModel} 未在可用清單中，已自動選取 ${nextModel}，請按「儲存設定」生效）。`,
+        'ok'
+      );
+    }
+  } catch (err) {
+    const msg = err?.name === 'AbortError' ? '連線逾時' : err?.message || '未知錯誤';
+    setDetectModelsStatus(`❌ 偵測失敗：${msg}（仍可使用上方推薦選單或自訂輸入）`, 'err');
+  } finally {
+    clearTimeout(timer);
+    if (detectBtn) {
+      detectBtn.disabled = false;
+      detectBtn.textContent = '🔄 偵測此 Key 可用模型';
+    }
+  }
+}
+
 function openSettingsModal() {
   const dlg = document.getElementById('settingsModal');
   if (!dlg) return;
   const keyInput = document.getElementById('settingsGeminiKey');
-  const modelInput = document.getElementById('settingsGeminiModel');
   const syncInfo = document.getElementById('settingsDbSyncInfo');
 
   if (keyInput) keyInput.value = state.geminiApiKey || '';
-  if (modelInput) modelInput.value = state.geminiModel || 'gemini-2.5-flash';
+  populateGeminiModelSelect(state.geminiModel || DEFAULT_GEMINI_MODEL);
+  if (!detectedGeminiModels) {
+    setDetectModelsStatus('可從推薦清單挑選，或填入 Key 後點擊「偵測此 Key 可用模型」讀取最新清單。');
+  }
   if (syncInfo && db) {
     const dt = db.generatedAt ? new Date(db.generatedAt).toLocaleString('zh-TW') : '內建快照';
     syncInfo.textContent = `${db.works.length} 件作品 / ${db.glossary.length} 詞條（版本時間：${dt}）`;
@@ -329,14 +468,34 @@ async function init() {
   document.getElementById('syncDbBtn')?.addEventListener('click', () => syncFromLiveGas(true));
   document.getElementById('settingsBtn')?.addEventListener('click', openSettingsModal);
 
+  document.getElementById('settingsGeminiModelSelect')?.addEventListener('change', (e) => {
+    const customInput = document.getElementById('settingsGeminiModelCustom');
+    if (!customInput) return;
+    const isCustom = e.target.value === CUSTOM_MODEL_VALUE;
+    customInput.hidden = !isCustom;
+    if (isCustom) customInput.focus();
+  });
+
+  document.getElementById('detectGeminiModelsBtn')?.addEventListener('click', detectAvailableGeminiModels);
+
   document.getElementById('settingsForm')?.addEventListener('submit', (e) => {
     e.preventDefault();
     state.geminiApiKey = document.getElementById('settingsGeminiKey')?.value.trim() || '';
-    state.geminiModel = document.getElementById('settingsGeminiModel')?.value.trim() || 'gemini-2.5-flash';
+    const selectEl = document.getElementById('settingsGeminiModelSelect');
+    const customInput = document.getElementById('settingsGeminiModelCustom');
+    let chosenModel = DEFAULT_GEMINI_MODEL;
+    if (selectEl) {
+      chosenModel =
+        selectEl.value === CUSTOM_MODEL_VALUE
+          ? String(customInput?.value || '').trim() || DEFAULT_GEMINI_MODEL
+          : String(selectEl.value || '').trim() || DEFAULT_GEMINI_MODEL;
+    }
+    state.geminiModel = chosenModel;
+    state.geminiModelManual = true;
     saveUserState(state);
     workshopCtrl?.render();
     document.getElementById('settingsModal')?.close();
-    showToast('已儲存本機設定！');
+    showToast(`已儲存本機設定！（目前模型：${state.geminiModel}）`);
   });
 
   document.getElementById('resetProgressBtn')?.addEventListener('click', () => {

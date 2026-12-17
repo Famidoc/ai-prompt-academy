@@ -139,10 +139,21 @@
           <span>選填您個人的 Gemini API Key（非必填，僅存於本機瀏覽器，供工坊「AI 隨機靈感」與「站內一鍵擴寫」使用）</span>
           <input id="settingsGeminiKey" type="password" autocomplete="off" placeholder="未填寫時一樣可免費使用即時咒語與精修包" />
         </label>
-        <label class="field">
-          <span>Gemini 模型名稱</span>
-          <input id="settingsGeminiModel" type="text" value="gemini-2.5-flash" />
-        </label>
+        <div class="field">
+          <div class="model-field-head">
+            <label for="settingsGeminiModelSelect">Gemini 模型</label>
+            <button type="button" id="detectGeminiModelsBtn" class="btn btn-chip btn-sm">🔄 偵測此 Key 可用模型</button>
+          </div>
+          <select id="settingsGeminiModelSelect" aria-label="選擇 Gemini 模型"></select>
+          <input
+            id="settingsGeminiModelCustom"
+            type="text"
+            placeholder="輸入自訂模型 ID（例如：gemini-3.8-flash）"
+            autocomplete="off"
+            hidden
+          />
+          <div id="detectModelsStatus" class="model-detect-status" aria-live="polite"></div>
+        </div>
         <div class="btn-row-inline wrap">
           <button type="submit" class="btn btn-primary">儲存設定</button>
           <button type="button" id="resetProgressBtn" class="btn btn-danger">重設學習戰績</button>

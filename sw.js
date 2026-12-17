@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cloudpeak-prompt-academy-v7';
+const CACHE_NAME = 'cloudpeak-prompt-academy-v8';
 const APP_SHELL = [
   './',
   './index.html',

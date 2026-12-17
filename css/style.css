@@ -395,6 +395,7 @@ a:hover {
 }
 
 .field input,
+.field select,
 .field textarea,
 .search-box input,
 .remix-search-bar input,
@@ -411,6 +412,7 @@ a:hover {
 
 .field textarea:focus,
 .field input:focus,
+.field select:focus,
 .search-box input:focus {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
@@ -1937,6 +1939,29 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
+}
+
+.model-field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.model-detect-status {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.model-detect-status.is-ok {
+  color: var(--success);
+}
+
+.model-detect-status.is-err {
+  color: var(--accent);
 }
 
 .info-box {

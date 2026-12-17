@@ -1,4 +1,4 @@
-import { PUBLIC_GAS_URL } from './config.js';
+import { DEFAULT_GEMINI_MODEL, PUBLIC_GAS_URL } from './config.js';
 
 const DB_CACHE_KEY = 'cpa_public_db_v3';
 const STATE_KEY = 'cpa_state_v1';
@@ -79,7 +79,8 @@ function createDefaultState() {
     },
     savedPrompts: [],
     geminiApiKey: '',
-    geminiModel: 'gemini-2.5-flash'
+    geminiModel: DEFAULT_GEMINI_MODEL,
+    geminiModelManual: false
   };
 }
 
@@ -107,7 +108,7 @@ export function loadUserState() {
     if (!raw) return base;
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object') return base;
-    return {
+    const result = {
       ...base,
       ...parsed,
       categoryStats: { ...base.categoryStats, ...(parsed.categoryStats || {}) },
@@ -120,6 +121,10 @@ export function loadUserState() {
       quizStats: { ...base.quizStats, ...(parsed.quizStats || {}) },
       savedPrompts: Array.isArray(parsed.savedPrompts) ? parsed.savedPrompts : []
     };
+    if (result.geminiModel === 'gemini-2.5-flash' && !result.geminiModelManual) {
+      result.geminiModel = DEFAULT_GEMINI_MODEL;
+    }
+    return result;
   } catch {
     return base;
   }
@@ -138,6 +143,7 @@ export function resetLearningProgress(state) {
   fresh.theme = state.theme;
   fresh.geminiApiKey = state.geminiApiKey;
   fresh.geminiModel = state.geminiModel;
+  fresh.geminiModelManual = Boolean(state.geminiModelManual);
   fresh.savedPrompts = state.savedPrompts;
   saveUserState(fresh);
   return fresh;

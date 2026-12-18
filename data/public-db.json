@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T12:56:22.829988+00:00",
+  "generatedAt": "2026-12-18T12:04:25.478171+00:00",
   "stats": {
     "totalPublicWorks": 167,
     "totalGlossaryTerms": 355,
@@ -117,12 +117,6 @@
           "label": "柔和漫射光",
           "enTerm": "Soft Diffused Light",
           "snippet": "柔和漫射光"
-        },
-        {
-          "category": "composition",
-          "label": "廣角全景",
-          "enTerm": "Wide-Angle View",
-          "snippet": "正面微俯視角"
         },
         {
           "category": "aspectRatio",
@@ -880,12 +874,6 @@
           "snippet": "全圖以半透明發光網格多彩紋理繪製"
         },
         {
-          "category": "palette",
-          "label": "高飽和鮮豔色彩",
-          "enTerm": "Vibrant High Saturation",
-          "snippet": "全圖以半透明發光網格多彩紋理繪製"
-        },
-        {
           "category": "aspectRatio",
           "label": "畫幅 4:5",
           "enTerm": "--ar 4:5",
@@ -951,12 +939,6 @@
           "label": "黑白局部抽色",
           "enTerm": "Selective Color",
           "snippet": "局部抽色對比"
-        },
-        {
-          "category": "palette",
-          "label": "高飽和鮮豔色彩",
-          "enTerm": "Vibrant High Saturation",
-          "snippet": "地面如鏡面拉出橘、紅、白鮮豔倒影"
         },
         {
           "category": "texture",
@@ -1135,12 +1117,6 @@
           "snippet": "散發暖金色與深鈷藍的強烈對比"
         },
         {
-          "category": "palette",
-          "label": "高飽和鮮豔色彩",
-          "enTerm": "Vibrant High Saturation",
-          "snippet": "正上方的邊界由多彩的細碎花瓣及綠藤勾勒"
-        },
-        {
           "category": "texture",
           "label": "潑墨飛白灑點",
           "enTerm": "Ink Splatter / Dry Brush",
@@ -1208,12 +1184,6 @@
           "label": "低飽和粉彩色調",
           "enTerm": "Pastel / Low Saturation",
           "snippet": "低飽和粉彩色調"
-        },
-        {
-          "category": "palette",
-          "label": "高飽和鮮豔色彩",
-          "enTerm": "Vibrant High Saturation",
-          "snippet": "窗台上擺放著插滿盛開多彩波斯菊的花瓶"
         },
         {
           "category": "aspectRatio",
@@ -1813,12 +1783,6 @@
           "snippet": "黑白局部抽色"
         },
         {
-          "category": "palette",
-          "label": "高飽和鮮豔色彩",
-          "enTerm": "Vibrant High Saturation",
-          "snippet": "局部點綴鮮豔孔雀藍、石青、赭石與土黃色塊"
-        },
-        {
           "category": "texture",
           "label": "潑墨飛白灑點",
           "enTerm": "Ink Splatter / Dry Brush",
@@ -1981,12 +1945,6 @@
           "snippet": "黑白局部抽色"
         },
         {
-          "category": "palette",
-          "label": "高飽和鮮豔色彩",
-          "enTerm": "Vibrant High Saturation",
-          "snippet": "岩礁表面附著多彩的貝殼、扇貝與舞動觸手的海葵"
-        },
-        {
           "category": "aspectRatio",
           "label": "畫幅 9:16",
           "enTerm": "--ar 9:16",
@@ -2040,12 +1998,6 @@
           "label": "水面倒影波光",
           "enTerm": "Water Reflection",
           "snippet": "呈現波光粼粼的焦散光影與高對比度的鮮豔色彩"
-        },
-        {
-          "category": "composition",
-          "label": "廣角全景",
-          "enTerm": "Wide-Angle View",
-          "snippet": "正俯視鳥瞰視角"
         },
         {
           "category": "palette",
@@ -2142,12 +2094,6 @@
           "label": "發光光斑散景",
           "enTerm": "Bokeh & Glowing Particles",
           "snippet": "中心強烈自體發光感與周圍深沉冷色形成戲劇性明暗與冷暖對比"
-        },
-        {
-          "category": "palette",
-          "label": "高飽和鮮豔色彩",
-          "enTerm": "Vibrant High Saturation",
-          "snippet": "花心與花瓣簇擁處呈現鮮豔明亮的鉻橙色、暖金黃、珊瑚紅與凝練厚重的乳白色塊"
         },
         {
           "category": "texture",
@@ -2826,12 +2772,6 @@
           "snippet": "高縱深直式仰視構圖"
         },
         {
-          "category": "palette",
-          "label": "高飽和鮮豔色彩",
-          "enTerm": "Vibrant High Saturation",
-          "snippet": "樹冠與樓宇間揚起鮮豔飄逸的鵝黃色風帆"
-        },
-        {
           "category": "texture",
           "label": "Octane / UE5 3D 渲染",
           "enTerm": "Octane Render / UE5",
@@ -2893,12 +2833,6 @@
           "snippet": "戲劇性柔和側光"
         },
         {
-          "category": "lighting",
-          "label": "柔和漫射光",
-          "enTerm": "Soft Diffused Light",
-          "snippet": "戲劇性柔和側光"
-        },
-        {
           "category": "composition",
           "label": "主體特寫構圖",
           "enTerm": "Close-up Shot",
@@ -2957,12 +2891,6 @@
           "label": "抽象表現",
           "enTerm": "Abstract Expressionism",
           "snippet": "現代抽象水彩風格畫作"
-        },
-        {
-          "category": "palette",
-          "label": "高飽和鮮豔色彩",
-          "enTerm": "Vibrant High Saturation",
-          "snippet": "畫面以奔放寫意的大面積水彩濕畫渲染展開：中心點綴著幾抹鮮豔靈動的珊瑚粉紅與洋紅水漬"
         },
         {
           "category": "texture",
@@ -3619,12 +3547,6 @@
           "snippet": "低飽和復古暖色調"
         },
         {
-          "category": "palette",
-          "label": "高飽和鮮豔色彩",
-          "enTerm": "Vibrant High Saturation",
-          "snippet": "兩隻顏色鮮豔、帶有翠綠與鵝黃光澤的蝴蝶在橘貓臉龐周圍靈動飛舞"
-        },
-        {
           "category": "texture",
           "label": "潑墨飛白灑點",
           "enTerm": "Ink Splatter / Dry Brush",
@@ -3779,12 +3701,6 @@
           "snippet": "外牆掛著溫暖微光的吊燈與小燈泡串"
         },
         {
-          "category": "palette",
-          "label": "高飽和鮮豔色彩",
-          "enTerm": "Vibrant High Saturation",
-          "snippet": "二樓整面落地窗飾有盛開多彩花卉與垂綠植物的花台"
-        },
-        {
           "category": "aspectRatio",
           "label": "畫幅 4:5",
           "enTerm": "--ar 4:5",
@@ -3843,12 +3759,6 @@
           "label": "微距淺景深",
           "enTerm": "Macro & Shallow DOF",
           "snippet": "微距攝影"
-        },
-        {
-          "category": "palette",
-          "label": "高飽和鮮豔色彩",
-          "enTerm": "Vibrant High Saturation",
-          "snippet": "一隻擁有極致細節的鮮豔紅色蜻蜓"
         },
         {
           "category": "texture",
@@ -5263,12 +5173,6 @@
           "snippet": "發光散景光斑"
         },
         {
-          "category": "palette",
-          "label": "高飽和鮮豔色彩",
-          "enTerm": "Vibrant High Saturation",
-          "snippet": "背景是夢幻多彩的天空"
-        },
-        {
           "category": "aspectRatio",
           "label": "畫幅 1:1",
           "enTerm": "--ar 1:1",
@@ -5488,7 +5392,7 @@
           "category": "palette",
           "label": "高飽和鮮豔色彩",
           "enTerm": "Vibrant High Saturation",
-          "snippet": "鮮豔奪目呈穗狀花序排列的金黃色花朵如垂簾般懸垂而下"
+          "snippet": "色彩飽和鮮豔"
         },
         {
           "category": "aspectRatio",
@@ -6497,7 +6401,7 @@
           "category": "palette",
           "label": "高飽和鮮豔色彩",
           "enTerm": "Vibrant High Saturation",
-          "snippet": "周圍散落著隨機的灰色與鮮豔黃色水彩滴落、斑塊和潑墨痕跡"
+          "snippet": "整體視覺以大地綠、岩石灰與高飽和度的明黃色與淡紫色為主"
         },
         {
           "category": "texture",
@@ -7235,12 +7139,6 @@
           "snippet": "背景是簡潔乾淨的低飽和度鵝黃色"
         },
         {
-          "category": "palette",
-          "label": "高飽和鮮豔色彩",
-          "enTerm": "Vibrant High Saturation",
-          "snippet": "大地色系搭配鮮豔的點綴色"
-        },
-        {
           "category": "texture",
           "label": "Octane / UE5 3D 渲染",
           "enTerm": "Octane Render / UE5",
@@ -7294,12 +7192,6 @@
           "label": "主體特寫構圖",
           "enTerm": "Close-up Shot",
           "snippet": "但帶著微笑嘴形的男子特寫(長相外貌請參照附圖)"
-        },
-        {
-          "category": "palette",
-          "label": "高飽和鮮豔色彩",
-          "enTerm": "Vibrant High Saturation",
-          "snippet": "頭髮使用鮮豔的藍色、紫色及黑棕色"
         },
         {
           "category": "texture",
@@ -7361,12 +7253,6 @@
           "label": "廣角全景",
           "enTerm": "Wide-Angle View",
           "snippet": "廣角景觀攝影"
-        },
-        {
-          "category": "palette",
-          "label": "高飽和鮮豔色彩",
-          "enTerm": "Vibrant High Saturation",
-          "snippet": "許多多彩"
         },
         {
           "category": "texture",
@@ -8123,12 +8009,6 @@
           "label": "柔和漫射光",
           "enTerm": "Soft Diffused Light",
           "snippet": "柔和自然光"
-        },
-        {
-          "category": "composition",
-          "label": "廣角全景",
-          "enTerm": "Wide-Angle View",
-          "snippet": "俯視視角"
         },
         {
           "category": "texture",
@@ -9196,12 +9076,6 @@
           "snippet": "精細的鋼筆線條素描與奔放的水彩潑墨風格結合"
         },
         {
-          "category": "palette",
-          "label": "高飽和鮮豔色彩",
-          "enTerm": "Vibrant High Saturation",
-          "snippet": "鮮豔的青綠色、橙色與紫色墨水在背景噴濺"
-        },
-        {
           "category": "texture",
           "label": "濕畫法暈染",
           "enTerm": "Wet-on-wet Bleeding",
@@ -9785,12 +9659,6 @@
           "label": "微距淺景深",
           "enTerm": "Macro & Shallow DOF",
           "snippet": "一張超寫實的微距攝影作品"
-        },
-        {
-          "category": "composition",
-          "label": "廣角全景",
-          "enTerm": "Wide-Angle View",
-          "snippet": "視角為俯視"
         }
       ],
       "workTerms": [],
@@ -9863,12 +9731,6 @@
           "label": "主體特寫構圖",
           "enTerm": "Close-up Shot",
           "snippet": "極致特寫"
-        },
-        {
-          "category": "palette",
-          "label": "高飽和鮮豔色彩",
-          "enTerm": "Vibrant High Saturation",
-          "snippet": "單隻眼睛呈現鮮豔且發光的金黃色"
         },
         {
           "category": "texture",

@@ -1,6 +1,6 @@
 import { DEFAULT_GEMINI_MODEL, PUBLIC_GAS_URL } from './config.js';
 
-const DB_CACHE_KEY = 'cpa_public_db_v3';
+const DB_CACHE_KEY = 'cpa_public_db_v4';
 const STATE_KEY = 'cpa_state_v1';
 
 const GLOSSARY_STOPWORDS = new Set([
@@ -189,14 +189,40 @@ export function clearWrongTerm(state, termKey) {
   }
 }
 
+const BLOCK_CONFLICT_RULES = [
+  { triggers: ['低飽和粉彩色調', '黑白局部抽色'], drop: '高飽和鮮豔色彩' },
+  { triggers: ['明暗對照法'], drop: '柔和漫射光' },
+  { triggers: ['微距淺景深'], drop: '廣角全景' }
+];
+
+/**
+ * Filter out mutually exclusive lower-priority blocks when a stronger signal exists.
+ */
+export function resolveBlockConflicts(blocks) {
+  if (!Array.isArray(blocks) || blocks.length === 0) return [];
+  const labels = new Set(blocks.map((b) => b?.label).filter(Boolean));
+  const dropLabels = new Set();
+  for (const rule of BLOCK_CONFLICT_RULES) {
+    if (rule.triggers.some((t) => labels.has(t))) {
+      dropLabels.add(rule.drop);
+    }
+  }
+  if (dropLabels.size === 0) return blocks;
+  return blocks.filter((b) => !dropLabels.has(b?.label));
+}
+
 function normalizeDb(raw) {
   const rawWorks = Array.isArray(raw?.works) ? raw.works : [];
   const works = rawWorks.map((w) => {
-    if (!w || !Array.isArray(w.workTerms)) return w;
-    return {
-      ...w,
-      workTerms: w.workTerms.filter(isValidGlossaryTerm)
-    };
+    if (!w) return w;
+    const next = { ...w };
+    if (Array.isArray(w.blocks)) {
+      next.blocks = resolveBlockConflicts(w.blocks);
+    }
+    if (Array.isArray(w.workTerms)) {
+      next.workTerms = w.workTerms.filter(isValidGlossaryTerm);
+    }
+    return next;
   });
   const glossary = (Array.isArray(raw?.glossary) ? raw.glossary : []).filter(
     (g) => g && g.termKey && isValidGlossaryTerm(g)
@@ -268,6 +294,7 @@ function writeCachedDb(rawPayload) {
   try {
     localStorage.removeItem('cpa_public_db_v1');
     localStorage.removeItem('cpa_public_db_v2');
+    localStorage.removeItem('cpa_public_db_v3');
     localStorage.setItem(DB_CACHE_KEY, JSON.stringify(rawPayload));
   } catch {
     // Ignore storage quota issues
